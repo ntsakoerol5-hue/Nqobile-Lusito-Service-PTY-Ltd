@@ -31,11 +31,11 @@ Confirm that the telephone number and business address are current and authorise
 
 ## Product imagery and catalogue integrity
 
-The catalogue now requests a different externally hosted reference photograph for each product using its industry, product type and listed colour as search tags. This avoids reusing one generic photograph across the catalogue. Images are supplied through the online Flickr image service and are illustrative search results only: they are not guaranteed to depict the exact model, colourway, gender cut or specification quoted. External image availability and usage rights must be checked before commercial publication.
+The catalogue now uses separate online reference photographs for all 15 industry sections, replacing the old generic shared image mapping. The industry photo is illustrative context for that sector; it is not a verified photograph of every individual SKU shown in that industry's product list. Exact product model, colourway, gender cut and specification still need manufacturer/distributor confirmation. External image availability and usage rights must be checked before commercial publication.
 
 Before using the catalogue as a formal tender submission or accepting an order, replace illustrative images with manufacturer/distributor-approved photographs for the exact products being quoted. Verify supplier, model, availability, price, size range, gender fit, protection rating and certificates. Do not publish SABS, flame-resistance, arc-rating, anti-static, chemical-resistance or other compliance claims without supporting product documentation.
 
-Image-source notes and the limitations of automatically selected reference imagery are maintained in [IMAGE-CREDITS.md](./IMAGE-CREDITS.md).
+Image-source links and the limitations of the industry reference photographs are maintained in [IMAGE-CREDITS.md](./IMAGE-CREDITS.md).
 
 ## Enquiry behaviour and limitations
 
