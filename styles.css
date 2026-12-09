@@ -52,7 +52,7 @@
 
 /* PPE catalogue reliability and accessibility fixes */
 .product-photo.photo-unavailable{display:grid;place-items:center;min-height:205px;padding:22px;background:linear-gradient(145deg,#edf1f4,#f8fafb);border-bottom:1px solid #e4e9ee}
-.product-photo.photo-unavailable:after{content:"PRODUCT PHOTO UNAVAILABLE\\A Request the exact model image with your quotation";white-space:pre-line;display:block;max-width:230px;text-align:center;font:800 10px/1.8 Manrope,sans-serif;letter-spacing:.65px;color:#59697b}
+.product-photo.photo-unavailable:after{content:"PRODUCT PHOTO UNAVAILABLE\A Request the exact model image with your quotation";white-space:pre-line;display:block;max-width:230px;text-align:center;font:800 10px/1.8 Manrope,sans-serif;letter-spacing:.65px;color:#59697b}
 .product-photo img{color:transparent}
 .product-card .product-info{min-width:0}
 .product-card .product-info h3{overflow-wrap:anywhere}
