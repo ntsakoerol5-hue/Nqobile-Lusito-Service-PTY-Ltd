@@ -100,3 +100,44 @@
 .offline-status.is-offline{background:#fff0d8;color:#70440a}
 .offline-status.is-offline .offline-dot{background:#d28a22}
 @media(max-width:600px){.offline-status{font-size:10px;padding:8px 12px}}
+
+
+/* Supplier and tender portal */
+.tender-portal-section{background:#f5f7f8}
+.tender-link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.tender-link-grid a{display:flex;flex-direction:column;gap:9px;padding:20px;background:#fff;border:1px solid #e0e6eb;border-radius:10px}
+.tender-link-grid a b{font:800 13px Manrope;color:#172b45}
+.tender-link-grid a span{font-size:11px;line-height:1.6;color:#718093}
+.tender-link-grid a:hover{border-color:#a9c83a;transform:translateY(-2px)}
+.tender-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.tender-readiness,.admin-workspace{background:#fff;border:1px solid #e0e6eb;border-radius:13px;padding:24px}
+.tender-kicker{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#839b27}
+.tender-readiness h3,.admin-heading h3{font:800 20px Manrope;margin:9px 0}
+.tender-readiness>p,.admin-heading p{font-size:11px;line-height:1.7;color:#718093}
+.compliance-list{margin:17px 0}
+.compliance-row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f2;font-size:10px;color:#526174}
+.compliance-row select,.tender-register-form input,.tender-register-form select{width:100%;min-width:0;border:1px solid #dce3e9;border-radius:5px;padding:9px;background:#fff;font:10px "DM Sans"}
+.tender-readiness>small{font-size:9px;line-height:1.6;color:#8a95a2}
+.tender-register-form{display:grid;gap:11px;margin-top:17px}
+.tender-register-form label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#536174}
+.tender-register-form .form-grid{gap:9px}
+.tender-register-form .btn{margin-top:3px}
+.tender-register-list{margin-top:15px}
+.admin-workspace{margin-top:20px}
+.admin-heading{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.admin-heading h3{margin-bottom:4px}
+.local-only-label{background:#fff3d9;color:#805313;padding:7px 9px;border-radius:4px;font-size:8px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.admin-stats div{background:#f3f6f8;padding:15px;border-radius:8px}
+.admin-stats b{display:block;font:800 24px Manrope;color:#182c47}
+.admin-stats span{font-size:10px;color:#718093}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.btn-outline-dark{border:1px solid #cbd4dd;color:#26374d;background:#fff}
+.admin-enquiry-list,.tender-register-list{max-height:320px;overflow:auto}
+.admin-record{display:flex;justify-content:space-between;gap:15px;align-items:start;padding:13px 0;border-top:1px solid #edf0f2}
+.admin-record b{font:700 11px Manrope}
+.admin-record small,.admin-record p{display:block;font-size:9px;line-height:1.6;color:#758294;margin:5px 0}
+.admin-record a{font-size:9px;color:#68831b;font-weight:800}
+.admin-record button{border:0;background:#f5eeee;color:#934747;padding:7px 9px;border-radius:4px;font-size:9px;cursor:pointer}
+.admin-security-note{margin:18px 0 0;padding:13px;background:#fff7e9;border-left:3px solid #d99a31;color:#725321;font-size:10px;line-height:1.7}
+@media(max-width:760px){.tender-link-grid{grid-template-columns:1fr}.tender-columns{grid-template-columns:1fr}.admin-heading{display:block}.local-only-label{display:inline-block;margin-top:8px}.admin-stats{gap:6px}.admin-stats div{padding:11px}.admin-stats b{font-size:20px}.compliance-row{grid-template-columns:1fr 115px}}
