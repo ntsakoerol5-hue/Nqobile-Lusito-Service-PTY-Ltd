@@ -149,8 +149,8 @@ function productPhoto(p){
   "Protective clothing":"protectiveclothing,workwear",
   "Apron":"protectiveapron,workapron"
  };
- const productTerms=p.name.toLowerCase().split(/\\s+/).filter(w=>w.length>2&&!("with and for the two piece".split(" ").includes(w))).join(",");
- const colourTerms=(p.colours||"").toLowerCase().split(/\\s*\\/\\s*|,|\\s+/).filter(w=>w.length>2&&!["approved","colours","colour","multiple","instrument-specific"].includes(w)).join(",");
+ const productTerms=p.name.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!("with and for the two piece".split(" ").includes(w))).join(",");
+ const colourTerms=(p.colours||"").toLowerCase().split(/\s*\/\s*|,|\s+/).filter(w=>w.length>2&&!["approved","colours","colour","multiple","instrument-specific"].includes(w)).join(",");
  const fitTerms=(p.fits||"").toLowerCase().includes("women")?"women,men,unisex": "unisex,workwear";
  const terms=[industryTags[p.industry]||"industrial,safety,workwear",itemTerms[p.category]||"protectiveequipment",productTerms,colourTerms,fitTerms].filter(Boolean).join(",");
  const parts=p.id.split("-").map(Number);
