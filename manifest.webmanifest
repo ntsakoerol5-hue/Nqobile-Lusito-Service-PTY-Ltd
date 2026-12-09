@@ -1,0 +1,13 @@
+{
+  "name":"NQOBILE LUSITO SERVICES",
+  "short_name":"NLS Services",
+  "description":"PPE, industrial workwear, uniforms and laundry services.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#101f36",
+  "theme_color":"#101f36",
+  "icons":[
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
