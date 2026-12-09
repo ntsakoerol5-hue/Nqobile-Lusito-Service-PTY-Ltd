@@ -119,7 +119,7 @@ function productPhoto(p){
  // listed colour. A stable unique lock is assigned to every catalogue item.
  const parts=p.id.split("-").map(Number);
  const lock=18400+(parts[0]||0)*100+(parts[1]||0)+1;
- const colour=(p.colours||"").replace(/\\b(approved site colours|approved colours|multiple|instrument-specific)\\b/gi,"").trim();
+ const colour=(p.colours||"").replaceAll("approved site colours","").replaceAll("approved colours","").replaceAll("multiple","").replaceAll("instrument-specific","").trim();
  const terms=[p.name,p.industry,colour,p.category,"PPE workwear product"].filter(Boolean).join(",");
  return "https://loremflickr.com/900/720/"+encodeURIComponent(terms).replace(/%2C/g,",")+"?lock="+lock;
 }
