@@ -96,35 +96,120 @@ const el=id=>document.getElementById(id);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const allProducts=industries.flatMap((ind,ii)=>ind.products.map((p,pi)=>({id:ii+"-"+pi,industry:ind.name,name:p[0],category:p[1],colours:p[2],fits:p[3],description:p[4]})));
 const industryPhotos={
- "Mining":"https://tecolotito.elsiglodedurango.com.mx/i/2025/04/1310301.jpeg",
- "Construction & Civil Engineering":"https://static.wixstatic.com/media/7b3551_83a49aac1673491f84642f333c4fece1~mv2.jpg/v1/fit/w_980%2Ch_651%2Cq_90%2Cenc_avif%2Cquality_auto/7b3551_83a49aac1673491f84642f333c4fece1~mv2.jpg",
- "Cleaning & Janitorial":"https://bluecollarclean.com/assets/team-photo-BdUSFsbu.jpg",
- "Welding & Metal Fabrication":"https://us.pipglobal.com/images/PIP_Welder.JPG",
- "Manufacturing & Factory Work":"https://www.kuebler.eu/media/48/28/6c/1763136554/Mittel%20%28kuebler-iconiq-pro_1365%29.jpeg?ts=1763136554",
- "Healthcare & Laboratory":"https://s.alicdn.com/@sc04/kf/Heb56b5fc28284faabffd05d86c3acefcr/Charming-Customized-100-Cotton-Women-s-Medical-Lab-Coat-OEM-Nurse-Doctor-Uniforms-Fashion-Print-Scrubs-Plus-Hospital-Uniforms.jpg",
- "Food Production & Hospitality":"https://www.bp-online.com/media/00/84/2b/1759835479/restaurant-koechin-kochhose2.jpg?ts=1771248867",
- "Agriculture & Forestry":"https://www.hele.de/eShop/out/pictures/master/product/6/k23528301_06.jpg",
- "Security & Facilities Management":"https://shopping.c.yimg.jp/lib/craftworks/ms-j38-10.jpg",
- "Transport & Logistics":"https://www.huhtalalogistics.com/content/img/header/huhtala-logistics.jpg?mod=2021-04-30T10%3A06%3A09",
- "Energy & Utilities":"https://www.mitchellinstrument.com/media/catalog/product/cache/dd4850ad4231b6306bceadf38a0bbeed/f/l/flash-hood-kit_1_53.jpg",
- "Oil, Gas & Petrochemical":"https://cdn11.bigcommerce.com/s-eokud1lf5m/images/stencil/1280x1280/products/1401/10495/fr-coverall-flame-resistant-work-suit-oil-gas-petrochemical-worker__00264.1780604209.webp?c=1",
- "Automotive & Engineering":"https://www.autouniform.com/cdn/shop/files/hyundai_uniform_1074425d-c7c5-4680-a4ae-85832ca89277.jpg?v=1777108288&width=533",
- "Education & Public Facilities":"https://www.aramark.com/content/dam/aramark/en/about/services/facilities-services/b-i-resource-center/interactive-pages/The%20Hidden%20Costs%20of%20Managing%20Your%20Facilities%20In-House1.jpg",
- "General Industry":"https://crystalrbr.com/web/image/18584-a6b27ac3/ChatGPT%20Image%2013%20%D9%85%D8%A7%D9%8A%D9%88%202026%D8%8C%2009_39_13%20%D9%85.webp"
+ "Mining":"https://apps.digitaldistrict.co.za/EH/product-images/EH070M.jpg?tr=w-480",
+ "Construction & Civil Engineering":"https://apps.digitaldistrict.co.za/EH/product-images/EH0420.jpg?tr=w-480",
+ "Cleaning & Janitorial":"https://apps.digitaldistrict.co.za/EH/product-images/EH05B1%20Royal%20Blue.jpg?tr=w-480",
+ "Welding & Metal Fabrication":"https://apps.digitaldistrict.co.za/EH/product-images/EH203P.jpg?tr=w-480",
+ "Manufacturing & Factory Work":"https://apps.digitaldistrict.co.za/EH/product-images/EH2025.jpg?tr=w-480",
+ "Healthcare & Laboratory":"https://apps.digitaldistrict.co.za/neomedic-tst/scripts/uploads/Surgeon%20Cap%20.png",
+ "Food Production & Hospitality":"https://apps.digitaldistrict.co.za/EH/product-images/EH2027.jpg?tr=w-480",
+ "Agriculture & Forestry":"https://apps.digitaldistrict.co.za/EH/product-images/EH390A.jpg?tr=w-480",
+ "Security & Facilities Management":"https://apps.digitaldistrict.co.za/EH/product-images/EH2126.jpg?tr=w-480",
+ "Transport & Logistics":"https://apps.digitaldistrict.co.za/EH/product-images/EH385C%20Orange%20Navy.jpg?tr=w-480",
+ "Energy & Utilities":"https://apps.digitaldistrict.co.za/EH/product-images/EH3143.jpg?tr=w-480",
+ "Oil, Gas & Petrochemical":"https://apps.digitaldistrict.co.za/EH/product-images/EH200O.jpg?tr=w-480",
+ "Automotive & Engineering":"https://apps.digitaldistrict.co.za/EH/product-images/EH200K.jpg?tr=w-480",
+ "Education & Public Facilities":"https://apps.digitaldistrict.co.za/EH/product-images/EH3603.jpg?tr=w-480",
+ "General Industry":"https://apps.digitaldistrict.co.za/EH/product-images/EH020G.jpg?tr=w-480"
 };
-function renderIndustries(){el("industry-grid").innerHTML=industries.map((i,n)=>'<article class="industry-card" data-industry="'+safe(i.name)+'"><div class="industry-card-photo"><img src="'+industryPhotos[i.name]+'" alt="'+safe(i.name)+' industry workwear and PPE reference" loading="lazy" onerror="this.parentElement.style.display=&quot;none&quot;"></div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p></div></article>').join("");document.querySelectorAll(".industry-card").forEach(c=>c.addEventListener("click",()=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});}));}
+function renderIndustries(){el("industry-grid").innerHTML=industries.map((i,n)=>'<article class="industry-card" data-industry="'+safe(i.name)+'"><div class="industry-card-photo"><img src="'+industryPhotos[i.name]+'" alt="'+safe(i.name)+' supplier PPE product reference" loading="lazy" onerror="this.parentElement.style.display=&quot;none&quot;"><span class="industry-photo-credit">Eezi Health product reference</span></div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p></div></article>').join("");document.querySelectorAll(".industry-card").forEach(c=>c.addEventListener("click",()=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});}));}
 function setupSelects(){const opts=industries.map(i=>'<option>'+safe(i.name)+'</option>').join("");el("industry-filter").insertAdjacentHTML("beforeend",opts);el("corporate-industry").insertAdjacentHTML("beforeend",opts);}
-// Product photos are added only after the exact product and colour are verified.
+// Supplier product photographs are used only where the pictured item matches the catalogue product.
 const productImages={
  "0-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH070K%20white.jpg?tr=w-480",
  "0-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH3454%20Navy%20Blue%20Grey.jpg?tr=w-480",
+ "0-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH1111.jpg?tr=w-480",
  "0-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH020D.jpg?tr=w-480",
- "2-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH05B1%20Royal%20Blue.jpg?tr=w-480",
- "8-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH2126.jpg?tr=w-480",
- "9-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH385H%20Navy%20Blue.jpg?tr=w-480"
+ "1-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH1536%20Lime%20green.jpg?tr=w-480",
+ "1-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH0135%20Red.jpg?tr=w-480",
+ "1-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH2025.jpg?tr=w-480",
+ "2-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH0613%20Navy%20Blue.jpg?tr=w-480",
+ "2-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH3411%20Black.jpg?tr=w-480",
+ "2-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH2038.jpg?tr=w-480",
+ "2-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH020G.jpg?tr=w-480",
+ "3-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH01D6.jpg?tr=w-480",
+ "3-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH2040.jpg?tr=w-480",
+ "3-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH1217.jpg?tr=w-480",
+ "3-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH1210.jpg?tr=w-480",
+ "4-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH010K%20Olive%20Green.jpg?tr=w-480",
+ "4-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH34S3%20Royal%20Blue.jpg?tr=w-480",
+ "4-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH2014.jpg?tr=w-480",
+ "4-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH0254.jpg?tr=w-480",
+ "5-2":"https://apps.digitaldistrict.co.za/neomedic-tst/scripts/uploads/Non%20Sterile%20Lab%20Coat.png",
+ "5-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH14A6.jpg?tr=w-480",
+ "6-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH3416%20Navy%20Blue.jpg?tr=w-480",
+ "6-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH3905.jpg?tr=w-480",
+ "7-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH1517.jpg?tr=w-480",
+ "7-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH1001.jpg?tr=w-480",
+ "8-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH191K.jpg?tr=w-480",
+ "8-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH0608.jpg?tr=w-480",
+ "8-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH0411%20Black.jpg?tr=w-480",
+ "9-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH191N%20Olive%20Green%20Khaki.jpg?tr=w-480",
+ "9-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH385H%20Navy%20Blue.jpg?tr=w-480",
+ "9-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH1516.jpg?tr=w-480",
+ "9-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH2026.jpg?tr=w-480",
+ "10-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH3142.jpg?tr=w-480",
+ "10-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH4320.jpg?tr=w-480",
+ "11-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH0608.jpg?tr=w-480",
+ "12-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH0255.jpg?tr=w-480",
+ "12-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH200K.jpg?tr=w-480",
+ "12-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH1407%20Blue.jpg?tr=w-480",
+ "13-2":"https://apps.digitaldistrict.co.za/neomedic-tst/scripts/uploads/Non%20Woven%20Surgeons%20Gown.png",
+ "14-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH020G.jpg?tr=w-480",
+ "14-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH2037.jpg?tr=w-480",
+ "14-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH14AA%20Clear.jpg?tr=w-480"
 };
-function productPhoto(p){return productImages[p.id]||"";}
-function renderProducts(){const q=el("product-search").value.toLowerCase().trim(),ind=el("industry-filter").value,fit=el("fit-filter").value;let list=allProducts.filter(p=>(!ind||p.industry===ind)&&(!fit||p.fits.includes(fit)||p.fits.includes("Unisex"))&&(!q||(p.name+" "+p.industry+" "+p.description+" "+p.category).toLowerCase().includes(q)));el("catalogue-label").textContent=(ind||"All industry products")+" • "+list.length+" catalogue items";el("product-grid").innerHTML=list.map(p=>'<article class="product-card"><div class="product-photo">'+(productPhoto(p)?'<img src="'+productPhoto(p)+'" alt="'+safe(p.name)+' in '+safe(p.colours)+'" loading="lazy" onerror="this.remove();this.parentElement.classList.add(&quot;photo-missing&quot;);">':'')+'<span class="industry-tag">'+safe(p.industry)+'</span>'+(productPhoto(p)?'<a class="photo-caption" href="https://www.eezihealth.com/shop" target="_blank" rel="noopener">Product photo: Eezi Health ↗</a>':'<div class="photo-pending"><b>EXACT PRODUCT PHOTO PENDING</b><span>We will display the matching PPE item and colour once the supplier image is verified.</span></div>')+'</div><div class="product-info"><div class="product-meta">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="product-spec"><span>'+safe(p.colours)+'</span><span>'+safe(p.fits)+'</span></div><div class="product-controls"><select id="fit-'+p.id+'" aria-label="Fit"><option value="">Fit / gender</option>'+p.fits.split(", ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><select id="colour-'+p.id+'" aria-label="Colour"><option value="">Preferred colour</option>'+p.colours.split(" / ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><input id="size-'+p.id+'" placeholder="Size / breakdown" aria-label="Size or size breakdown"><input id="qty-'+p.id+'" type="number" min="1" max="10000" value="1" aria-label="Quantity"><button data-add="'+p.id+'">＋ Add to quotation</button></div></div></article>').join("")||'<div class="no-results">No matching products. Try another search or industry.</div>';document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToBasket(b.dataset.add)));}
+function productHasSupplierPhoto(p){return Boolean(productImages[p.id]);}
+function illustrationColour(p){
+ const s=p.colours.toLowerCase();
+ if(s.includes("orange"))return "#f07824";
+ if(s.includes("yellow")||s.includes("lime"))return "#c8ed39";
+ if(s.includes("green")||s.includes("khaki"))return "#477b50";
+ if(s.includes("red"))return "#c43c39";
+ if(s.includes("royal blue"))return "#245ab4";
+ if(s.includes("navy")||s.includes("blue"))return "#23466e";
+ if(s.includes("white")||s.includes("clear"))return "#e9eef2";
+ if(s.includes("brown")||s.includes("leather"))return "#98623d";
+ if(s.includes("grey")||s.includes("gray"))return "#89939d";
+ if(s.includes("black"))return "#303943";
+ if(s.includes("teal"))return "#218c91";
+ if(s.includes("pink"))return "#d67ca4";
+ return "#72869b";
+}
+function productIllustration(p){
+ const colour=illustrationColour(p), dark="#1c2a3b", light="#ffffff";
+ const name=(p.name+" "+p.category).toLowerCase();
+ let shape="";
+ if(/boot|shoe|footwear|gumboot|sneaker/.test(name)){
+  shape='<path d="M105 90h42v72l34 28h63q15 0 15 15v15H86q-10-6-5-20l24-39z" fill="'+colour+'" stroke="'+dark+'" stroke-width="5"/><path d="M83 207h176v16H87q-12-4-4-16z" fill="'+dark+'"/><path d="M120 112h25m-25 15h25m-25 15h25" stroke="'+light+'" stroke-width="5" stroke-linecap="round"/>';
+ }else if(/helmet|hard hat|cap-lamp|head protection/.test(name)){
+  shape='<path d="M65 151a95 95 0 0 1 190 0v14H65z" fill="'+colour+'" stroke="'+dark+'" stroke-width="5"/><path d="M50 160h220v20H50z" rx="10" fill="'+colour+'" stroke="'+dark+'" stroke-width="5"/><path d="M155 57v92" stroke="'+light+'" stroke-width="5"/><rect x="135" y="90" width="40" height="25" rx="7" fill="'+light+'" stroke="'+dark+'" stroke-width="4"/>';
+ }else if(/glove|hand protection/.test(name)){
+  shape='<path d="M105 205l-15-64q-4-18 10-21 12-2 17 14l9 26-5-83q0-18 15-18t16 18l4 69 4-82q1-17 16-16 14 1 13 18l-1 81 9-67q3-17 17-13 14 4 10 20l-9 75q-5 54-52 64l-28 1q-35-2-40-22z" fill="'+colour+'" stroke="'+dark+'" stroke-width="5"/><path d="M115 180h85" stroke="'+light+'" stroke-width="5" opacity=".8"/>';
+ }else if(/goggle|glasses|eyewear|eye protection|face shield/.test(name)){
+  shape='<path d="M55 115q40-28 90-5 50-23 100 5l-8 61q-5 24-30 24h-23q-26 0-39-31-13 31-39 31h-23q-25 0-30-24z" fill="'+colour+'" fill-opacity=".35" stroke="'+dark+'" stroke-width="7"/><path d="M145 122q-8 20 0 42m-90-47l-20-10m210 10l20-10" stroke="'+dark+'" stroke-width="7" stroke-linecap="round"/>';
+ }else if(/harness|fall arrest|lanyard|fall protection/.test(name)){
+  shape='<path d="M105 65l-25 42 28 35-15 70h125l-15-70 28-35-25-42-38 26z" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><path d="M110 75l45 52 45-52M108 143h94M122 210l33-83 33 83" fill="none" stroke="'+light+'" stroke-width="9"/><circle cx="155" cy="127" r="11" fill="'+dark+'"/>';
+ }else if(/apron/.test(name)){
+  shape='<path d="M112 75q43-30 86 0l27 143H85z" fill="'+colour+'" stroke="'+dark+'" stroke-width="5"/><path d="M115 78q-30-45 0-52m80 52q30-45 0-52" fill="none" stroke="'+dark+'" stroke-width="7"/><path d="M120 145h70" stroke="'+light+'" stroke-width="5"/>';
+ }else if(/mask|respirator|respiratory/.test(name)){
+  shape='<path d="M78 115q77-65 154 0l-18 75q-58 39-118 0z" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><path d="M78 126L45 100m187 26l33-26" stroke="'+dark+'" stroke-width="7"/><path d="M125 145h60m-60 18h60" stroke="'+light+'" stroke-width="5"/>';
+ }else if(/ear|hearing|earmuff/.test(name)){
+  shape='<path d="M85 150a70 70 0 0 1 140 0" fill="none" stroke="'+dark+'" stroke-width="17"/><rect x="58" y="130" width="45" height="80" rx="18" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><rect x="207" y="130" width="45" height="80" rx="18" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/>';
+ }else if(/detector|instrument|gas safety/.test(name)){
+  shape='<rect x="100" y="55" width="110" height="170" rx="18" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><rect x="118" y="77" width="74" height="48" rx="6" fill="'+light+'" stroke="'+dark+'" stroke-width="4"/><circle cx="155" cy="162" r="22" fill="'+light+'" stroke="'+dark+'" stroke-width="5"/><path d="M130 205h50" stroke="'+dark+'" stroke-width="6" stroke-linecap="round"/>';
+ }else if(/trouser|pants|cargo/.test(name)){
+  shape='<path d="M95 58h120l-8 82-15 88h-48l11-88-16 88H91l15-88z" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><path d="M100 92h110M155 62v76" stroke="'+light+'" stroke-width="5"/>';
+ }else if(/vest|high visibility/.test(name)){
+  shape='<path d="M105 55l50 35 50-35 35 45-25 35-17-13v105H112V122l-17 13-25-35z" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><path d="M104 155h102m-102 25h102" stroke="'+light+'" stroke-width="12"/>';
+ }else{
+  shape='<path d="M112 50l43 22 43-22 45 30-24 49-22-12v105H113V117l-22 12-24-49z" fill="'+colour+'" stroke="'+dark+'" stroke-width="6"/><path d="M155 73v150m-37-92h74" stroke="'+light+'" stroke-width="5" opacity=".9"/><rect x="133" y="140" width="44" height="28" rx="4" fill="'+light+'" opacity=".8"/>';
+ }
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 270"><rect width="310" height="270" rx="18" fill="#f5f7f8"/><circle cx="250" cy="48" r="25" fill="'+colour+'" opacity=".16"/><g>'+shape+'</g><path d="M24 239h262" stroke="#d5dce3" stroke-width="3"/><text x="155" y="258" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#657184">PRODUCT VISUAL • '+p.category.toUpperCase().replace(/&/g,"AND")+'</text></svg>';
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function productPhoto(p){return productImages[p.id]||productIllustration(p);}
+function renderProducts(){const q=el("product-search").value.toLowerCase().trim(),ind=el("industry-filter").value,fit=el("fit-filter").value;let list=allProducts.filter(p=>(!ind||p.industry===ind)&&(!fit||p.fits.includes(fit)||p.fits.includes("Unisex"))&&(!q||(p.name+" "+p.industry+" "+p.description+" "+p.category).toLowerCase().includes(q)));el("catalogue-label").textContent=(ind||"All industry products")+" • "+list.length+" catalogue items";el("product-grid").innerHTML=list.map(p=>'<article class="product-card"><div class="product-photo"><img src="'+productPhoto(p)+'" alt="'+safe(p.name)+' product visual in '+safe(p.colours)+'" loading="lazy" onerror="this.onerror=null;this.src=productIllustration(p);"><span class="industry-tag">'+safe(p.industry)+'</span>'+(productHasSupplierPhoto(p)?'<a class="photo-caption" href="https://www.eezihealth.com/shop" target="_blank" rel="noopener">Supplier product photo • Eezi Health ↗</a>':'<span class="photo-caption illustration-caption">Illustrative product visual • confirm exact model</span>')+'</div><div class="product-info"><div class="product-meta">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="product-spec"><span>'+safe(p.colours)+'</span><span>'+safe(p.fits)+'</span></div><div class="product-controls"><select id="fit-'+p.id+'" aria-label="Fit"><option value="">Fit / gender</option>'+p.fits.split(", ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><select id="colour-'+p.id+'" aria-label="Colour"><option value="">Preferred colour</option>'+p.colours.split(" / ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><input id="size-'+p.id+'" placeholder="Size / breakdown" aria-label="Size or size breakdown"><input id="qty-'+p.id+'" type="number" min="1" max="10000" value="1" aria-label="Quantity"><button data-add="'+p.id+'">＋ Add to quotation</button></div></div></article>').join("")||'<div class="no-results">No matching products. Try another search or industry.</div>';document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToBasket(b.dataset.add)));}
 function persist(){localStorage.setItem("nls-basket",JSON.stringify(state.basket));}
 function addToBasket(id){const p=allProducts.find(x=>x.id===id);const item={id:p.id,name:p.name,industry:p.industry,fit:el("fit-"+id).value||"To be confirmed",colour:el("colour-"+id).value||"To be confirmed",size:el("size-"+id).value||"To be confirmed",qty:Math.max(1,Number(el("qty-"+id).value)||1)};const existing=state.basket.find(x=>x.id===id&&x.fit===item.fit&&x.colour===item.colour&&x.size===item.size);if(existing)existing.qty+=item.qty;else state.basket.push(item);persist();renderBasket();const b=document.querySelector('[data-add="'+id+'"]');b.textContent="Added ✓";setTimeout(()=>b.textContent="＋ Add to quotation",1100);}
 function removeItem(index){state.basket.splice(index,1);persist();renderBasket();}
