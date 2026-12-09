@@ -80,3 +80,13 @@
 .industry-card:focus-visible{outline:3px solid #a9c83a;outline-offset:3px}
 @media(max-width:760px){.home-services-grid{grid-template-columns:1fr}.home-service-card{min-height:155px;padding:22px}.industry-card{min-height:245px!important;padding:0!important}.industry-card-photo{height:100px}.industry-card-copy{padding:12px}}
 @media(max-width:420px){.industry-card{min-height:225px!important}}
+
+/* Client-selectable PPE colours */
+.colour-picker-heading{font:800 10px Manrope,sans-serif;color:#435166;margin:2px 0 7px;letter-spacing:.4px}
+.product-colour-swatches{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.colour-choice{display:inline-flex;align-items:center;gap:5px;border:1px solid #dce3e9;border-radius:5px;background:#fff;padding:5px 7px;cursor:pointer;font:600 9px "DM Sans",sans-serif;color:#4d5b6b}
+.colour-choice i{display:block;width:13px;height:13px;border-radius:50%;border:1px solid #cbd3da;flex:0 0 13px}
+.colour-choice.selected,.colour-choice:focus-visible{outline:2px solid #8aa52c;outline-offset:2px;border-color:#8aa52c}
+.product-controls select:focus,.product-controls input:focus{outline:2px solid #a9c83a;outline-offset:1px}
+.colour-availability-note{display:block;margin-top:9px;color:#788596;font-size:9px;line-height:1.5}
+@media(max-width:700px){.colour-choice{padding:5px 6px}.product-controls{grid-template-columns:1fr 1fr}}
