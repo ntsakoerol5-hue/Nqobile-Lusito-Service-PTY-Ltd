@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<div id="offline-status" class="offline-status" role="status" aria-live="polite"><span class="offline-dot"></span><span id="offline-status-text">Online — this website can save pages and product photos for offline use as you browse.</span></div>
+
 <div class="topline"><div class="wrap topline-inner"><span>South African PPE • Workwear • Industrial Supply</span><span><a href="tel:0636593136">063 659 3136</a><i></i><a href="https://wa.me/27636593136" target="_blank" rel="noopener">WhatsApp us</a></span></div></div>
 <header class="header"><div class="wrap nav-wrap">
 <a class="brand" href="#home" aria-label="Nqobile Lusito Services home"><span class="brand-mark">NL</span><span><b>NQOBILE LUSITO</b><small>SERVICES</small></span></a>
@@ -43,5 +45,12 @@
 <footer><div class="wrap footer-main"><a class="brand brand-light" href="#home"><span class="brand-mark">NL</span><span><b>NQOBILE LUSITO</b><small>SERVICES</small></span></a><p>Industrial safety. Professional workwear.<br>Reliable textile care.</p><div class="footer-links"><a href="#industries">Industries</a><a href="#laundry">Laundry</a><a href="#quotation">Quotations</a><a href="#contact">Contact</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> NQOBILE LUSITO SERVICES</span><span>South Africa • ZAR</span></div></footer>
 <a class="whatsapp-float" href="https://wa.me/27636593136" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">W</a>
 <script src="./app.js?v=33" defer></script>
-<script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));}</script>
+<script>
+(function(){
+ const bar=document.getElementById('offline-status'),label=document.getElementById('offline-status-text');
+ function update(){const online=navigator.onLine;bar.classList.toggle('is-offline',!online);label.textContent=online?'Online — pages and product photos are saved as you browse.':'Offline mode — saved pages, catalogue and quotation list remain available. Photos not previously loaded may be unavailable.';}
+ window.addEventListener('online',update);window.addEventListener('offline',update);update();
+ if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(error=>{label.textContent='Offline saving could not start in this browser. Open this site online using HTTPS.';console.error(error);}));}
+})();
+</script>
 </body></html>
