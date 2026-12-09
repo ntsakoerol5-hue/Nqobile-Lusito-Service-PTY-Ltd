@@ -115,46 +115,12 @@ const industryPhotos={
 function renderIndustries(){el("industry-grid").innerHTML=industries.map((i,n)=>'<article class="industry-card" data-industry="'+safe(i.name)+'"><div class="industry-card-photo"><img src="'+industryPhotos[i.name]+'" alt="'+safe(i.name)+' industry workwear and PPE reference" loading="lazy" onerror="this.parentElement.style.display=&quot;none&quot;"></div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p></div></article>').join("");document.querySelectorAll(".industry-card").forEach(c=>c.addEventListener("click",()=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});}));}
 function setupSelects(){const opts=industries.map(i=>'<option>'+safe(i.name)+'</option>').join("");el("industry-filter").insertAdjacentHTML("beforeend",opts);el("corporate-industry").insertAdjacentHTML("beforeend",opts);}
 function productPhoto(p){
- const industryTags={
-  "Mining":"underground,mine,miner,orange,reflective,hardhat",
-  "Construction & Civil Engineering":"construction,building,site,hardhat,hi-vis,orange,yellow",
-  "Cleaning & Janitorial":"janitorial,cleaning,housekeeping,blue,uniform",
-  "Welding & Metal Fabrication":"welding,fabrication,welder,leather,black,heat",
-  "Manufacturing & Factory Work":"factory,manufacturing,industrial,navy,grey,workwear",
-  "Healthcare & Laboratory":"healthcare,medical,nurse,laboratory,teal,white,scrubs",
-  "Food Production & Hospitality":"chef,kitchen,hospitality,foodservice,white,black",
-  "Agriculture & Forestry":"agriculture,farming,forestry,olive,khaki,fieldwork",
-  "Security & Facilities Management":"security,guard,navy,black,reflective,uniform",
-  "Transport & Logistics":"warehouse,logistics,transport,orange,hi-vis,loading",
-  "Energy & Utilities":"electrician,utilities,electrical,arcflash,protective,red",
-  "Oil, Gas & Petrochemical":"petrochemical,oilgas,refinery,blue,flameresistant",
-  "Automotive & Engineering":"automotive,mechanic,workshop,blue,grey,engineering",
-  "Education & Public Facilities":"school,maintenance,groundskeeping,grey,green,uniform",
-  "General Industry":"industrial,workwear,worker,safety,navy,grey"
- };
- const itemTerms={
-  "Head protection":"hardhat,safetyhelmet,headprotection",
-  "Foot protection":"safetyboots,workboots,protectivefootwear",
-  "Hand protection":"protectivegloves,workgloves",
-  "Eye & face protection":"faceshield,safetyglasses,eyeprotection",
-  "Eye protection":"safetyglasses,protectiveeyewear",
-  "Fall protection":"safetyharness,fallarrest",
-  "Chemical protection":"chemicalprotectivesuit,chemicalgloves",
-  "Hearing protection":"earmuffs,hearingprotection",
-  "Electrical protection":"insulatinggloves,electricalsafety",
-  "Arc protection":"arcflashprotectiveclothing",
-  "Gas safety":"gasdetector,gasmonitor",
-  "Uniform":"uniform,workshirt,worktrousers",
-  "Workwear":"coverall,workwear,boilersuit",
-  "Protective clothing":"protectiveclothing,workwear",
-  "Apron":"protectiveapron,workapron"
- };
- const productTerms=p.name.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!("with and for the two piece".split(" ").includes(w))).join(",");
- const colourTerms=(p.colours||"").toLowerCase().split(/\s*\/\s*|,|\s+/).filter(w=>w.length>2&&!["approved","colours","colour","multiple","instrument-specific"].includes(w)).join(",");
- const fitTerms=(p.fits||"").toLowerCase().includes("women")?"women,men,unisex": "unisex,workwear";
- const terms=[industryTags[p.industry]||"industrial,safety,workwear",itemTerms[p.category]||"protectiveequipment",productTerms,colourTerms,fitTerms].filter(Boolean).join(",");
+ // Product-specific online image search: exact product name, industry and
+ // listed colour. A stable unique lock is assigned to every catalogue item.
  const parts=p.id.split("-").map(Number);
- const lock=7200+(parts[0]||0)*100+(parts[1]||0)+1;
+ const lock=18400+(parts[0]||0)*100+(parts[1]||0)+1;
+ const colour=(p.colours||"").replace(/\\b(approved site colours|approved colours|multiple|instrument-specific)\\b/gi,"").trim();
+ const terms=[p.name,p.industry,colour,p.category,"PPE workwear product"].filter(Boolean).join(",");
  return "https://loremflickr.com/900/720/"+encodeURIComponent(terms).replace(/%2C/g,",")+"?lock="+lock;
 }
 function renderProducts(){const q=el("product-search").value.toLowerCase().trim(),ind=el("industry-filter").value,fit=el("fit-filter").value;let list=allProducts.filter(p=>(!ind||p.industry===ind)&&(!fit||p.fits.includes(fit)||p.fits.includes("Unisex"))&&(!q||(p.name+" "+p.industry+" "+p.description+" "+p.category).toLowerCase().includes(q)));el("catalogue-label").textContent=(ind||"All industry products")+" • "+list.length+" catalogue items";el("product-grid").innerHTML=list.map(p=>'<article class="product-card"><div class="product-photo"><img src="'+productPhoto(p)+'" alt="Representative workplace photograph for '+safe(p.industry)+'" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;flex&quot;"><span class="industry-tag">'+safe(p.industry)+'</span><div class="photo-pending" style="display:none"><b>IMAGE UNAVAILABLE</b><span>Contact us for product photos</span></div><span class="photo-caption">Reference product image • confirm exact model</span></div><div class="product-info"><div class="product-meta">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="product-spec"><span>'+safe(p.colours)+'</span><span>'+safe(p.fits)+'</span></div><div class="product-controls"><select id="fit-'+p.id+'" aria-label="Fit"><option value="">Fit / gender</option>'+p.fits.split(", ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><select id="colour-'+p.id+'" aria-label="Colour"><option value="">Preferred colour</option>'+p.colours.split(" / ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><input id="size-'+p.id+'" placeholder="Size / breakdown" aria-label="Size or size breakdown"><input id="qty-'+p.id+'" type="number" min="1" max="10000" value="1" aria-label="Quantity"><button data-add="'+p.id+'">＋ Add to quotation</button></div></div></article>').join("")||'<div class="no-results">No matching products. Try another search or industry.</div>';document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToBasket(b.dataset.add)));}
