@@ -2,7 +2,10 @@ package za.co.nqobilelusito;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.content.Intent;
+import android.net.Uri;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -30,8 +33,29 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
+        settings.setSupportMultipleWindows(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String scheme = uri.getScheme() == null ? "" : uri.getScheme();
+                String host = uri.getHost() == null ? "" : uri.getHost();
+                if ("tel".equals(scheme) || "mailto".equals(scheme) ||
+                    "sms".equals(scheme) || "whatsapp".equals(scheme) ||
+                    "wa.me".equals(host) || host.endsWith("whatsapp.com")) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
+                    catch (Exception ignored) { }
+                    return true;
+                }
+                if ("http".equals(scheme) || "https".equals(scheme)) {
+                    if (host.equals("YOUR-WEBSITE-DOMAIN.example")) return false;
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
+                    catch (Exception ignored) { }
+                    return true;
+                }
+                return true;
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient(){
             @Override public void onProgressChanged(WebView view,int newProgress){
                 progress.setProgress(newProgress);
