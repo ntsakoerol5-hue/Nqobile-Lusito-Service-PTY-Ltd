@@ -1,43 +1,71 @@
 # NQOBILE LUSITO SERVICES
 
-South African PPE, industrial workwear, uniforms and laundry-services platform.
+A South African PPE, industrial workwear, uniforms and laundry-services website with an installable Progressive Web App (PWA) and a Java Android wrapper project.
 
-## Current project structure
-- `index.html` — responsive business website and application shell
-- `styles.css` — corporate navy, grey, white and lime design system
-- `app.js` — 15 industry catalogues, catalogue search/filter, quotation basket, laundry and corporate enquiry flows
-- `manifest.webmanifest`, `service-worker.js` — installable PWA and essential offline caching
-- `assets/icon.svg` — initial brand app icon
-- `backend/` — FastAPI backend starter
-- `android/` — native Java Android WebView wrapper project
+## Website features
 
-## Business information
-- Name: NQOBILE LUSITO SERVICES
+- Responsive business website and mobile navigation.
+- 15 industry-specific catalogues with 5 products per industry (75 product entries).
+- Industry filters, product search and fit filters.
+- Product-specific colour, fit, protection notes and size/quantity selection.
+- Quotation basket that combines products from different industries and prepares a WhatsApp quotation enquiry.
+- Corporate procurement enquiry form.
+- Laundry service enquiry form and indicative advertised rates.
+- PWA manifest, application icons and offline caching for the core website.
+
+## Industry catalogues
+
+Mining; Construction & Civil Engineering; Cleaning & Janitorial; Welding & Metal Fabrication; Manufacturing & Factory Work; Healthcare & Laboratory; Food Production & Hospitality; Agriculture & Forestry; Security & Facilities Management; Transport & Logistics; Energy & Utilities; Oil, Gas & Petrochemical; Automotive & Engineering; Education & Public Facilities; and General Industry.
+
+Each industry has its own product entries and intended colour/fit information. Product suitability, exact colours, sizes and technical specifications must be confirmed against the supplier's actual product documentation.
+
+## Business information currently displayed
+
+- Business name: NQOBILE LUSITO SERVICES
 - Tagline: We Will Help You Work Safe & Clean.
-- Telephone: 063 659 3136
-- WhatsApp: +27 63 659 3136
-- Address: Tukakgomu Village, Stand 357, South Africa
+- Telephone / WhatsApp: +27 63 659 3136
+- Address displayed: Tukakgomu Village, Stand 357, South Africa
 - Currency: ZAR
 
-## Run the website locally
-Open `index.html` in a browser, or serve the folder using a local HTTP server. PWA service workers require HTTPS or localhost.
+Confirm that the telephone number and business address are current and authorised before public advertising or tender submission.
 
-## Important catalogue integrity notes
-The industry catalogue currently contains structured product entries and clearly labelled **PRODUCT PHOTO PENDING** placeholders. These are not represented as supplier product photographs. Add a product image only after the exact model/image has been checked against the supplier's catalogue. Verify supplier, model, stock, price, size range, gender fit, protection rating and certificates before publishing claims.
+## Product imagery and catalogue integrity
 
-No SABS, flame-resistance, arc-rating, anti-static, chemical-resistance or other certification claim should be published without supporting product documentation. Colours alone do not establish compliance.
+The catalogue uses externally hosted representative product/workplace reference photographs selected by product-name categories. They are illustrative only and are not proof that NQOBILE LUSITO SERVICES stocks the pictured model, has permission to resell it, or that it complies with a particular standard. External image URLs may change, hotlinking may be blocked, and images may fail to load.
 
-## Enquiry behaviour
-The quotation, laundry and corporate forms currently prepare WhatsApp enquiries. They do not create confirmed orders, bookings, payment receipts or backend records. Configure and deploy the backend before enabling persistent customer or administrator workflows.
+Before using the catalogue as a formal tender submission or accepting an order, replace illustrative images with manufacturer/distributor-approved photographs for the exact products being quoted. Verify supplier, model, availability, price, size range, gender fit, protection rating and certificates. Do not publish SABS, flame-resistance, arc-rating, anti-static, chemical-resistance or other compliance claims without supporting product documentation.
 
-## Backend
-See `backend/README.md`. Use environment variables for secrets and a managed database in production. Never commit credentials.
+Image references and attribution notes are maintained in [IMAGE-CREDITS.md](./IMAGE-CREDITS.md).
+
+## Enquiry behaviour and limitations
+
+The quotation, laundry and corporate forms currently prepare WhatsApp messages. They do not create confirmed orders, bookings, payment receipts or persistent backend records. Prices and availability are not live-connected to suppliers. No online payment gateway, customer account system, administrator dashboard or production database should be considered active unless separately implemented, configured and tested.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the repository using a local HTTP server. Service workers require HTTPS or localhost.
+
+## PWA
+
+The manifest and service worker provide installability and offline caching of the core website shell. Product photographs are externally hosted and may require an internet connection. After changing the website, update the service-worker cache version so returning devices refresh cached files.
 
 ## Android
-See `android/README.md`. The Java Android application is a WebView wrapper for the hosted website; it requires the website URL to be configured before release. Build and test with Android Studio.
+
+The repository includes a Java Android Studio wrapper project. Review the `android/` directory, set its WebView start URL to the final HTTPS website address, then build and test on physical Android devices. A signed release APK has not been confirmed by this deployment check.
 
 ## Deployment
-Publish the website folder using GitHub Pages or another HTTPS static host. Deploy the API separately (GitHub Pages cannot run Python/FastAPI). Update the Android app's website URL to the final HTTPS domain.
 
-## Not yet production verified
-This initial commit is a foundation, not a claim of production readiness. Supplier image validation, live stock/pricing, customer authentication, persistent database workflows, secure admin operations, file upload, payment provider onboarding, push notifications, Android release signing and end-to-end tests remain to be configured and tested.
+GitHub Pages deployment for the latest website commit completed successfully. The GitHub Actions build and deploy jobs both reported success. This confirms the deployment workflow, but does not replace a live browser/device test of every page, form, image or PWA installation.
+
+GitHub Pages hosts the static website only. A Python/FastAPI API must be deployed separately to a suitable backend host, with secrets stored as environment variables and a managed database configured securely.
+
+## Production-readiness checklist
+
+- [ ] Replace reference images with approved supplier images for exact models.
+- [ ] Verify business contact details and address.
+- [ ] Confirm product prices, availability, sizes and technical certificates with suppliers.
+- [ ] Test every form and WhatsApp handoff on desktop and mobile.
+- [ ] Test PWA installation, offline mode and cache refresh on Android/iOS.
+- [ ] Configure and security-test backend, database, customer accounts and admin workflows if required.
+- [ ] Integrate a payment provider only after merchant onboarding and end-to-end testing.
+- [ ] Build, sign and test the Android release APK.
