@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
                     return true;
                 }
                 if ("http".equals(scheme) || "https".equals(scheme)) {
-                    if (host.equals("YOUR-WEBSITE-DOMAIN.example")) return false;
+                    if (host.equals(Uri.parse(WEBSITE_URL).getHost())) return false;
                     try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
                     catch (Exception ignored) { }
                     return true;
