@@ -59,3 +59,24 @@
 .product-controls input[type=number]{appearance:textfield}
 .product-controls input[type=number]::-webkit-inner-spin-button,.product-controls input[type=number]::-webkit-outer-spin-button{opacity:1}
 @media(max-width:760px){.product-photo{min-height:130px}.product-photo.photo-unavailable{min-height:130px;padding:12px}.product-photo.photo-unavailable:after{font-size:8px;line-height:1.6}}
+
+/* Homepage: make both tender divisions prominent */
+.home-services{background:#f4f6f8;padding:24px 0 30px;border-bottom:1px solid #e3e8ee}
+.home-services-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.home-service-card{min-height:190px;padding:25px 28px;border-radius:13px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;transition:transform .2s,box-shadow .2s}
+.home-service-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #101f3620}
+.home-service-ppe{background:#101f36;color:#fff}
+.home-service-laundry{background:#e7f0c9;color:#172335;border:1px solid #cfdfa0}
+.home-service-kicker{font-size:9px;font-weight:800;letter-spacing:1.8px;opacity:.78}
+.home-service-card strong{font:800 clamp(18px,2.2vw,25px)/1.2 Manrope;letter-spacing:-.5px}
+.home-service-description{font-size:12px;line-height:1.7;max-width:470px;opacity:.82}
+.home-service-link{font-size:10px;font-weight:900;letter-spacing:1.1px;margin-top:5px}
+.home-service-link b{font-size:16px;margin-left:8px}
+.industry-count{display:inline-block;margin-top:12px;background:#eef3dc;color:#637b15;border-radius:30px;padding:8px 12px;font-size:9px;font-weight:900;letter-spacing:1px}
+.industry-card{padding:0!important;min-height:245px}
+.industry-card-photo.photo-unavailable{display:grid;place-items:center}
+.industry-photo-fallback{font:800 11px Manrope;letter-spacing:1px;color:#718093}
+.industry-card-action{display:inline-block;margin-top:12px;color:#718c1a;font-size:10px;font-weight:800}
+.industry-card:focus-visible{outline:3px solid #a9c83a;outline-offset:3px}
+@media(max-width:760px){.home-services-grid{grid-template-columns:1fr}.home-service-card{min-height:155px;padding:22px}.industry-card{min-height:245px!important;padding:0!important}.industry-card-photo{height:100px}.industry-card-copy{padding:12px}}
+@media(max-width:420px){.industry-card{min-height:225px!important}}
