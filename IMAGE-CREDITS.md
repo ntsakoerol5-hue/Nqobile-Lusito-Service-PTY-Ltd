@@ -41,3 +41,21 @@ The remote image service selects photographs using search tags; an individual re
 All online photographs are illustrative references only. They do not establish that NQOBILE LUSITO SERVICES stocks the pictured item, that a supplier has stock, or that the product meets SANS, EN, ISO, ANSI, arc-flash, flame-resistance, anti-static, chemical-resistance or any other standard. Verify the exact model, colour, gender fit, size range, supplier, availability, certificates and technical data before quotation or supply.
 
 For a final procurement catalogue, use exact product photographs supplied or authorised by the distributor/manufacturer for the model being quoted. Do not rely on image search results as evidence of product compliance.
+
+
+## Eezi Health product photographs — commercial-use permission confirmed
+
+**Permission status:** NQOBILE LUSITO SERVICES has confirmed to ChatGPT on 9 December 2026 that Eezi Health has permitted commercial use of the supplier product photographs listed below on the NQOBILE LUSITO SERVICES website and catalogue. This is a record of the business's confirmation; the written supplier approval itself is not stored in this repository. Keep the original email, message or signed approval in the business records and retain any conditions or attribution requirements supplied by Eezi Health.
+
+**Supplier attribution shown on product cards:** “Product photo: Eezi Health” linking to [Eezi Health's online shop](https://www.eezihealth.com/shop).
+
+| Catalogue product | Supplier image URL |
+|---|---|
+| Dromex D59 SASOL mining boilersuit | https://apps.digitaldistrict.co.za/EH/product-images/EH070K%20white.jpg?tr=w-480 |
+| Dromex two-tone poly-cotton conti suit | https://apps.digitaldistrict.co.za/EH/product-images/EH3454%20Navy%20Blue%20Grey.jpg?tr=w-480 |
+| Dromex Boxer STC safety boots | https://apps.digitaldistrict.co.za/EH/product-images/EH020D.jpg?tr=w-480 |
+| Dromex DW-8020 poly-cotton dust coat | https://apps.digitaldistrict.co.za/EH/product-images/EH05B1%20Royal%20Blue.jpg?tr=w-480 |
+| Dromex SA14-NS two-tone high-visibility vest | https://apps.digitaldistrict.co.za/EH/product-images/EH2126.jpg?tr=w-480 |
+| Dromex DW-HVLS reflective vented shirt | https://apps.digitaldistrict.co.za/EH/product-images/EH385H%20Navy%20Blue.jpg?tr=w-480 |
+
+This permission record applies only to the Eezi Health product photographs listed above. It does not grant rights to the separate third-party industry-card photographs listed earlier in this file; those remain subject to their own image-use checks or replacement with authorised imagery.
