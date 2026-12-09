@@ -124,7 +124,7 @@ function productPhoto(p){
   /earmuff|hearing/i.test(p.name)?"hearingprotection,earmuffs,safety":
   /gas detection/i.test(p.name)?"gasdetector,industrialsafety,equipment":"industrialsafety,protectiveequipment";
  const colour=(p.colours||"").split(" / ")[0].toLowerCase().replace(/[^a-z]+/g,",");
- const productTags=p.name.toLowerCase().split(/\\s+/).filter(w=>w.length>2&&!["with","and","for","the","two","piece"].includes(w)).join(",");
+ const productTags=p.name.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!["with","and","for","the","two","piece"].includes(w)).join(",");
  const terms=[industryTags[p.industry]||"industrial,safety,workwear",productTags,itemTags,colour].filter(Boolean).join(",");
  const parts=p.id.split("-").map(Number);
  const lock=1000+(parts[0]||0)*100+(parts[1]||0)+1;
