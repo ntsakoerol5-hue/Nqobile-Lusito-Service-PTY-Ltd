@@ -1,4 +1,4 @@
-const CACHE="nls-platform-v34";
+const CACHE="nls-platform-v35";
 const IMAGE_CACHE="nls-product-images-v1";
 const CORE=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
