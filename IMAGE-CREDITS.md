@@ -1,27 +1,43 @@
-# Industry catalogue image sources
+# Image sourcing and catalogue image rules
 
-The catalogue now uses a different online reference photograph for each of the 15 industry sections. The image is selected by industry, so the mining section no longer reuses the construction, healthcare, welding or other industry photograph.
+## Industry card photographs
 
-## Industry image sources
+Each of the 15 industry cards has its own separate online reference photograph. The image URLs are different between industries and the catalogue does not intentionally reuse one industry-card photo across categories.
 
-- Mining — [Caracol Radio: miners in orange reflective underground workwear](https://caracol.com.co/2025/08/30/mineros-sa-primera-empresa-de-mineria-de-oro-en-el-ranking-de-mejor-reputacion-en-colombia/)
-- Construction & Civil Engineering — [HAK CS: construction workers in high-visibility clothing and fall-arrest harnesses](https://www.hakcs.cz/oopp-proti-padu)
-- Cleaning & Janitorial — [PCCS India: cleaning uniform reference](https://pccsindiatn.com/)
-- Welding & Metal Fabrication — [Bol.com: welding helmet, leather apron and gloves set](https://www.bol.com/be/nl/p/lasset-met-climax-laskap-420-lasschort-lashandschoenen-laskleding-complete-set/9300000146448182/)
-- Manufacturing & Factory Work — [Ferretería VCA: industrial workwear and PPE display](https://ferreteriavca.cl/)
-- Healthcare & Laboratory — [Harmony Lab & Safety: medical-grade PPE and blue clinical clothing](https://harmonycr.com/medical-grade-ppe/)
-- Food Production & Hospitality — [Mercado Livre: chef jacket, checked trousers and kitchen shoes](https://lista.mercadolivre.com.br/chef-roupa-pizzaiolo)
-- Agriculture & Forestry — [eBay: forestry protective clothing and equipment set](https://www.ebay.de/itm/222381987322)
-- Security & Facilities Management — [Rakuten: navy security jacket with high-visibility details](https://item.rakuten.co.jp/craft-works/ms-b22/)
-- Transport & Logistics — [ASA Supplies: insulated high-visibility cold-storage coveralls](https://www.asasupplies.com/high-vis-insulated-coveralls)
-- Energy & Utilities — [Industrial Safety: navy arc-flash coverall kit](https://industrialsafety.com/enespro-airlite-12-cal-coveralls-kit.html)
-- Oil, Gas & Petrochemical — [Hazchem Safety: petrochemical operator PPE kit](https://www.hazchemsafety.com/ppe-kits/)
-- Automotive & Engineering — [DUDU: mechanic workwear in an automotive workshop](https://dudu.lt/collections/aprangos-komplektai-bendrieji-mechanikos-darbai)
-- Education & Public Facilities — [Fine Thread: worker uniform collection](https://www.thefinethreads.com/worker-uniforms.php)
-- General Industry — [Vesot Supply: mixed PPE display](https://vesotsupply.com/blogs/ppe-safety-guide/ansi-vs-osha-whats-the-difference-and-why-it-matters-for-ppe)
+| Industry | Online image source |
+|---|---|
+| Mining | [El Siglo de Durango – underground mining workers](https://tecolotito.elsiglodedurango.com.mx/i/2025/04/1310301.jpeg) |
+| Construction & Civil Engineering | [Trade Photographer – construction workers](https://static.wixstatic.com/media/7b3551_83a49aac1673491f84642f333c4fece1~mv2.jpg/v1/fit/w_980%2Ch_651%2Cq_90%2Cenc_avif%2Cquality_auto/7b3551_83a49aac1673491f84642f333c4fece1~mv2.jpg) |
+| Cleaning & Janitorial | [Blue Collar Cleaning – cleaning team](https://bluecollarclean.com/assets/team-photo-BdUSFsbu.jpg) |
+| Welding & Metal Fabrication | [PIP Global – welder PPE](https://us.pipglobal.com/images/PIP_Welder.JPG) |
+| Manufacturing & Factory Work | [Kübler – factory workwear](https://www.kuebler.eu/media/48/28/6c/1763136554/Mittel%20%28kuebler-iconiq-pro_1365%29.jpeg?ts=1763136554) |
+| Healthcare & Laboratory | [Alibaba supplier listing – medical scrubs and lab coat reference](https://s.alicdn.com/@sc04/kf/Heb56b5fc28284faabffd05d86c3acefcr/Charming-Customized-100-Cotton-Women-s-Medical-Lab-Coat-OEM-Nurse-Doctor-Uniforms-Fashion-Print-Scrubs-Plus-Hospital-Uniforms.jpg) |
+| Food Production & Hospitality | [BP – chef uniform](https://www.bp-online.com/media/00/84/2b/1759835479/restaurant-koechin-kochhose2.jpg?ts=1771248867) |
+| Agriculture & Forestry | [HELE – agricultural workwear](https://www.hele.de/eShop/out/pictures/master/product/6/k23528301_06.jpg) |
+| Security & Facilities Management | [Yahoo Shopping listing – high-visibility security jacket](https://shopping.c.yimg.jp/lib/craftworks/ms-j38-10.jpg) |
+| Transport & Logistics | [Huhtala Logistics – high-visibility logistics team](https://www.huhtalalogistics.com/content/img/header/huhtala-logistics.jpg?mod=2021-04-30T10%3A06%3A09) |
+| Energy & Utilities | [Mitchell Instrument – arc-flash protective clothing](https://www.mitchellinstrument.com/media/catalog/product/cache/dd4850ad4231b6306bceadf38a0bbeed/f/l/flash-hood-kit_1_53.jpg) |
+| Oil, Gas & Petrochemical | [ASA Supplies – flame-resistant petrochemical coverall](https://cdn11.bigcommerce.com/s-eokud1lf5m/images/stencil/1280x1280/products/1401/10495/fr-coverall-flame-resistant-work-suit-oil-gas-petrochemical-worker__00264.1780604209.webp?c=1) |
+| Automotive & Engineering | [AutoUniform – automotive service uniform](https://www.autouniform.com/cdn/shop/files/hyundai_uniform_1074425d-c7c5-4680-a4ae-85832ca89277.jpg?v=1777108288&width=533) |
+| Education & Public Facilities | [Aramark – school facilities maintenance](https://www.aramark.com/content/dam/aramark/en/about/services/facilities-services/b-i-resource-center/interactive-pages/The%20Hidden%20Costs%20of%20Managing%20Your%20Facilities%20In-House1.jpg) |
+| General Industry | [Crystal Industries – industrial production line](https://crystalrbr.com/web/image/18584-a6b27ac3/ChatGPT%20Image%2013%20%D9%85%D8%A7%D9%8A%D9%88%202026%D8%8C%2009_39_13%20%D9%85.webp) |
 
-## Important product-image limitation
+These links identify the online image sources used as industry reference photographs. Their presence in this catalogue does not imply endorsement, partnership or ownership by NQOBILE LUSITO SERVICES. Confirm each source's copyright and reuse permission before commercial publication. Where permission is unavailable, replace the image with a supplier-authorised photograph.
 
-These are distinct industry-level reference photographs, not 75 individually verified product photographs. Some photographs show a team, PPE set or workplace context rather than one isolated SKU. The product cards continue to list each product's own colour and fit options, but the displayed industry reference photograph may not show every listed colour or every individual item.
+## Individual product-card photographs
 
-Before using the catalogue for a tender, product sale or formal quotation, replace each product card's image with the exact photograph supplied or authorised by the relevant manufacturer/distributor for that SKU. Confirm the model, colour, size range, men's/women's/unisex cut, availability, image reuse permission and technical certificates. A photograph is not proof of SANS, EN, ISO, ANSI, arc-flash, flame-resistance, anti-static or chemical-resistance compliance.
+Product cards request separate online images using a unique image lock for each catalogue entry. The search tags are assembled from:
+- The exact industry (for example, mining, healthcare, welding, agriculture or oil and gas).
+- The product name (for example, cap-lamp helmet, chemical gloves, chef jacket or safety boots).
+- The product category (head protection, footwear, hand protection, arc protection and so on).
+- The listed colour names and garment fit terms.
+
+Image service: [LoremFlickr](https://loremflickr.com/)
+
+The remote image service selects photographs using search tags; an individual result can still be an imperfect visual match. The displayed colour description is the catalogue specification, not a guarantee that the photograph depicts that exact shade. If a returned image is wrong, broken or repeated by the external provider, replace it with a manually approved photograph for that exact product.
+
+## Product and compliance accuracy
+
+All online photographs are illustrative references only. They do not establish that NQOBILE LUSITO SERVICES stocks the pictured item, that a supplier has stock, or that the product meets SANS, EN, ISO, ANSI, arc-flash, flame-resistance, anti-static, chemical-resistance or any other standard. Verify the exact model, colour, gender fit, size range, supplier, availability, certificates and technical data before quotation or supply.
+
+For a final procurement catalogue, use exact product photographs supplied or authorised by the distributor/manufacturer for the model being quoted. Do not rely on image search results as evidence of product compliance.
