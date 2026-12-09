@@ -31,11 +31,13 @@ Confirm that the telephone number and business address are current and authorise
 
 ## Product imagery and catalogue integrity
 
-The catalogue now uses separate online reference photographs for all 15 industry sections, replacing the old generic shared image mapping. The industry photo is illustrative context for that sector; it is not a verified photograph of every individual SKU shown in that industry's product list. Exact product model, colourway, gender cut and specification still need manufacturer/distributor confirmation. Eezi Health has been confirmed by NQOBILE LUSITO SERVICES as having permitted commercial use of the six specifically listed supplier product photographs; those product cards display an Eezi Health credit and link. The separate third-party industry-card photographs remain subject to their own usage-rights checks.
+- All 15 industry cards use distinct Eezi Health supplier product photographs as industry PPE references.
+- All 75 product cards display a visual. 39 use individual supplier product photographs; the remaining 36 use original colour-aware SVG product illustrations, clearly labelled as illustrative rather than exact supplier SKU photos.
+- NQOBILE LUSITO SERVICES has confirmed that Eezi Health permitted commercial use of the supplier product photographs. The repository records this confirmation and provides attribution on supplier-photo cards. Keep the original written supplier approval in the business records.
+- Exact product model, colourway, gender fit, size, stock and technical specification must still be confirmed with the supplier before quotation or supply.
+- Product visuals do not establish compliance. Do not publish SABS, flame-resistance, arc-rating, anti-static, chemical-resistance or other compliance claims without supporting product documentation.
 
-Before using the catalogue as a formal tender submission or accepting an order, replace illustrative images with manufacturer/distributor-approved photographs for the exact products being quoted. Verify supplier, model, availability, price, size range, gender fit, protection rating and certificates. Do not publish SABS, flame-resistance, arc-rating, anti-static, chemical-resistance or other compliance claims without supporting product documentation.
-
-Image-source links and the limitations of the industry reference photographs are maintained in [IMAGE-CREDITS.md](./IMAGE-CREDITS.md).
+Image sources, attribution and the distinction between supplier photographs and illustrative product visuals are documented in [IMAGE-CREDITS.md](./IMAGE-CREDITS.md).
 
 ## Enquiry behaviour and limitations
 
