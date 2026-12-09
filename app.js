@@ -118,7 +118,7 @@ function renderIndustries(){
  if(!grid)return;
  grid.innerHTML=industries.map((i,n)=>{
   const photo=industryPhotos[i.name]||"";
-  return '<article class="industry-card" data-industry="'+safe(i.name)+'" tabindex="0" role="button" aria-label="View '+safe(i.name)+' PPE catalogue"><div class="industry-card-photo">'+(photo?'<img src="'+photo+'" alt="'+safe(i.name)+' PPE products" loading="lazy" decoding="async" onerror="setReliableImageFallback(this,\''+i.name+'\','PPE');">':'<span class="industry-photo-fallback">PPE RANGE</span>')+'</div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' / 15 <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p><span class="industry-card-action">Explore products →</span></div></article>';
+  return '<article class="industry-card" data-industry="'+safe(i.name)+'" tabindex="0" role="button" aria-label="View '+safe(i.name)+' PPE catalogue"><div class="industry-card-photo">'+(photo?'<img src="'+photo+'" alt="'+safe(i.name)+' PPE products" loading="lazy" decoding="async" onerror="setReliableImageFallback(this,\''+i.name+'\');">':'<span class="industry-photo-fallback">PPE RANGE</span>')+'</div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' / 15 <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p><span class="industry-card-action">Explore products →</span></div></article>';
  }).join("");
  const openIndustry=c=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});};
  grid.querySelectorAll(".industry-card").forEach(c=>{
@@ -223,7 +223,7 @@ const reliableIndustryImages = {
  "Education & Public Facilities":["https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=75","https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=75"],
  "General Industry":["https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=75","https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=75"]
 };
-function setReliableImageFallback(img, industry, category) {
+function setReliableImageFallback(img, industry, category = "PPE") {
  const list = reliableIndustryImages[industry] || reliableIndustryImages["General Industry"];
  const n = Number(img.dataset.fallbackIndex || 0);
  if (n < list.length) { img.dataset.fallbackIndex = String(n + 1); img.src = list[n]; return; }
