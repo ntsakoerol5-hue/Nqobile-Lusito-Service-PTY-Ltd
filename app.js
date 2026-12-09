@@ -112,7 +112,19 @@ const industryPhotos={
  "Education & Public Facilities":"https://apps.digitaldistrict.co.za/EH/product-images/EH3603.jpg?tr=w-480",
  "General Industry":"https://apps.digitaldistrict.co.za/EH/product-images/EH020G.jpg?tr=w-480"
 };
-function renderIndustries(){el("industry-grid").innerHTML=industries.map((i,n)=>'<article class="industry-card" data-industry="'+safe(i.name)+'"><div class="industry-card-photo"><img src="'+industryPhotos[i.name]+'" alt="'+safe(i.name)+' PPE products" loading="lazy" decoding="async" fetchpriority="low" onerror="this.parentElement.style.display=&quot;none&quot;"></div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p></div></article>').join("");document.querySelectorAll(".industry-card").forEach(c=>c.addEventListener("click",()=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});}));}
+function renderIndustries(){
+ const grid=el("industry-grid");
+ if(!grid)return;
+ grid.innerHTML=industries.map((i,n)=>{
+  const photo=industryPhotos[i.name]||"";
+  return '<article class="industry-card" data-industry="'+safe(i.name)+'" tabindex="0" role="button" aria-label="View '+safe(i.name)+' PPE catalogue"><div class="industry-card-photo">'+(photo?'<img src="'+photo+'" alt="'+safe(i.name)+' PPE products" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.classList.add(&quot;photo-unavailable&quot;);">':'<span class="industry-photo-fallback">PPE RANGE</span>')+'</div><div class="industry-card-copy"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' / 15 <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p><span class="industry-card-action">Explore products →</span></div></article>';
+ }).join("");
+ const openIndustry=c=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});};
+ grid.querySelectorAll(".industry-card").forEach(c=>{
+  c.addEventListener("click",()=>openIndustry(c));
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openIndustry(c);}});
+ });
+}
 function setupSelects(){const opts=industries.map(i=>'<option>'+safe(i.name)+'</option>').join("");el("industry-filter").insertAdjacentHTML("beforeend",opts);el("corporate-industry").insertAdjacentHTML("beforeend",opts);}
 const productImages={
  "0-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH070K%20white.jpg?tr=w-480",
