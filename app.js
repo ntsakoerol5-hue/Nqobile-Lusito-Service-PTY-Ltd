@@ -7,26 +7,26 @@ const industries=[
 ["Mining cap-lamp helmet","Head protection","White / approved site colours","Unisex","Helmet and lamp-mount compatibility must be confirmed for the exact model."],
 ["Dromex Boxer STC safety boots","Foot protection","Black","Men's, Women's","Black steel-toe safety boots with slip-resistant, oil-resistant outsole; confirm exact size and specification."]]},
 {name:"Construction & Civil Engineering",desc:"High-visibility construction workwear and site protection.",products:[
-["Dromex PRSRUB reflective two-piece rainsuit","Workwear","Orange / silver","Men's, Women's, Unisex","Full-body site garment with reflective detailing; verify required visibility class."],
-["Dromex Maximus poly-cotton conti suit","Workwear","Lime / navy / silver","Men's, Women's, Unisex","Two-piece high-visibility workwear for construction crews."],
+["Dromex PRSRUB reflective two-piece rainsuit","Weather protection","Lime / Orange / Navy Blue","Men's, Women's, Unisex","Water-resistant two-piece rainsuit with reflective tape; confirm selected colour, size and weather rating."],
+["Dromex Maximus poly-cotton conti suit","Workwear","Red / Navy Blue / Royal Blue / Emerald Green","Men's, Women's, Unisex","80/20 poly-cotton two-piece suit with utility pockets; confirm available colour and size."],
 ["Construction hard hat","Head protection","White / yellow / blue","Unisex","Helmet type, harness and accessories subject to site requirements."],
-["Dromex 55M-Y seamless Cut5 gloves","Hand protection","Grey / blue","Unisex","Choose glove material and resistance for the concrete task."],
+["Dromex 55M-Y seamless Cut5 gloves","Hand protection","Yellow","Unisex","Seamless cut-resistant gloves; confirm the required cut level against the task risk assessment."],
 ["Fall-arrest harness","Fall protection","Black / high-visibility accents","Unisex","Harness selection requires a task-specific fall-protection assessment."]]},
 {name:"Cleaning & Janitorial",desc:"Practical uniforms and chemical-aware cleaning protection.",products:[
 ["Dromex DW-8020 poly-cotton dust coat","Uniform","Royal Blue / Navy Blue / White","Men's, Women's, Unisex","Poly-cotton coat with concealed press-stud closure and practical pockets; confirm colours and fit."],
-["Dromex DW-J54-J Execufit conti jacket","Uniform","Navy / grey / green","Men's, Women's, Unisex","Shirt and trouser combination for cleaning teams."],
+["Dromex DW-J54-J Execufit conti jacket","Uniform","Black / Emerald Green / Grey / Navy Blue / Orange / Royal Blue","Men's, Women's, Unisex","Poly-cotton work jacket for cleaning and facilities teams; matching trousers can be quoted separately."],
 ["Cleaning protective apron","Apron","White / navy / green","Unisex","Apron options for wet and general cleaning tasks."],
-["Dromex 0742 nitrile-coated safety-cuff gloves","Hand protection","Green / yellow","Unisex","Select glove material and breakthrough rating for the chemical used."],
-["Dromex Ulteco STC safety shoe","Foot protection","Black / white","Men's, Women's","Footwear suitability depends on floor, liquid and slip-risk conditions."]]},
+["Dromex 0742 nitrile-coated safety-cuff gloves","Hand protection","Navy Blue","Unisex","Nitrile-coated safety-cuff gloves; verify chemical compatibility for the actual chemical and exposure."],
+["Dromex Ulteco STC safety shoe","Foot protection","Black","Men's, Women's","Protective safety shoe; verify toe protection, outsole and slip resistance for the work area."]]},
 {name:"Welding & Metal Fabrication",desc:"Heat, sparks, eye and hand protection for fabrication work.",products:[
 ["Leather welding jacket","Protective clothing","Brown leather / navy","Men's, Women's, Unisex","Leather protection garment; verify relevant welding garment standard and class."],
-["Dromex D59 flame-retardant reflective overall","Workwear","Navy / charcoal","Men's, Women's, Unisex","FR claim and certification must be confirmed from garment documentation."],
-["Dromex S-H35 aluminated leather welding gloves","Apron","Brown leather","Unisex","Leather apron for specified welding tasks; confirm coverage and material."],
-["Dromex DG-GOAT premium goatskin welding gloves","Hand protection","Brown leather","Unisex","Select glove type for process, heat exposure and dexterity."],
-["Dromex DV-GW5 welding goggles","Eye & face protection","Black","Unisex","Confirm shade range, optical class and applicable standard before supply."]]},
+["Dromex D59 flame-retardant reflective overall","Workwear","Fern Green","Men's, Women's, Unisex","Flame-retardant reflective workwear; obtain the exact garment certificate and confirm task suitability."],
+["Dromex S-H35 aluminated leather welding gloves","Hand protection","Silver / Orange","Unisex","Aluminated leather heat-protection gloves; confirm welding process and exposure rating."],
+["Dromex DG-GOAT premium goatskin welding gloves","Hand protection","Grey","Unisex","Premium goatskin leather gloves designed for TIG welding and driver-style handling."],
+["Dromex DV-GW5 welding goggles","Eye & face protection","Red & Black","Unisex","Welding goggles; confirm lens shade and suitability for the specific welding process."]]},
 {name:"Manufacturing & Factory Work",desc:"Industrial uniforms and task-specific factory PPE.",products:[
-["Dromex DW-6535 poly-cotton Execufit conti suit","Workwear","Navy / grey / royal blue","Men's, Women's, Unisex","One-piece workwear; confirm fabric weight, fit and fastening."],
-["Dromex DW-J54-ANG mining-spec reflective conti suit","Workwear","Navy / charcoal / grey","Men's, Women's, Unisex","Matching industrial shirt and trousers for production teams."],
+["Dromex DW-6535 poly-cotton Execufit conti suit","Workwear","Olive Green","Men's, Women's, Unisex","Poly-cotton two-piece workwear suit; confirm size, fit and available colour options."],
+["Dromex DW-J54-ANG mining-spec reflective conti suit","Workwear","Royal Blue / Yellow reflective tape","Men's, Women's, Unisex","Mining-spec reflective two-piece workwear; confirm the site's required colour and reflective layout."],
 ["Cut-resistant handling gloves","Hand protection","Grey / black","Unisex","Cut level must be selected for the material and risk assessment."],
 ["Industrial safety shoes","Foot protection","Black","Men's, Women's","Confirm toe protection, slip resistance and anti-static needs."],
 ["Hearing protection earmuffs","Hearing protection","Black / hi-vis","Unisex","Attenuation rating must suit measured workplace noise exposure."]]},
@@ -55,15 +55,15 @@ const industries=[
 ["Dromex acid-resistant reflective utility workwear","Workwear","Navy / grey","Men's, Women's, Unisex","General maintenance garment for facilities teams."],
 ["Dromex Storm Lite windbreaker","Weather protection","Navy / black","Men's, Women's, Unisex","Waterproof rating and seam construction to be confirmed."]]},
 {name:"Transport & Logistics",desc:"Warehouse, driver and loading-bay PPE.",products:[
-["Dromex Horizon two-tone safari work shirt","Workwear","Navy / grey","Men's, Women's, Unisex","Practical work shirt and trouser combination."],
+["Dromex Horizon two-tone safari work shirt","Workwear","Olive Green / Khaki","Men's, Women's, Unisex","Two-tone work shirt; confirm size and colour availability with supplier."],
 ["Dromex DW-HVLS reflective vented shirt","High visibility","Navy Blue / Orange & Navy Blue / Yellow & Navy Blue","Men's, Women's, Unisex","Cotton reflective operational shirt with vented back yoke and reflective tape."],
 ["Cargo work trousers","Workwear","Navy / charcoal","Men's, Women's","Utility pocket configuration and fit options."],
 ["Cold-storage insulated clothing","Cold protection","Navy / orange","Men's, Women's, Unisex","Insulation and temperature suitability confirmed per product."],
 ["Dromex Oil-Tech Dura Grip gloves","Hand protection","Grey / black","Unisex","Select grip, abrasion and cut properties for cargo handling."]]},
 {name:"Energy & Utilities",desc:"Electrical, utility and working-at-height protection.",products:[
-["Dromex 9.6 CAL arc-flash long-sleeve shirt","Arc protection","Navy / orange","Men's, Women's, Unisex","Arc rating and garment system must be supported by test documentation."],
+["Dromex 9.6 CAL arc-flash long-sleeve shirt","Arc protection","Sky Blue","Men's, Women's, Unisex","Arc-rated shirt; select protection level from the site arc-flash assessment and product certificate."],
 ["Flame-resistant utility overall","Workwear","Navy / royal blue","Men's, Women's, Unisex","Verify flame-resistance standard and garment label before supply."],
-["Dromex 51 CAL arc-flash leather gloves","Electrical protection","Natural rubber / approved","Unisex","Voltage class and test date must be confirmed from product records."],
+["Dromex 51 CAL arc-flash leather gloves","Electrical protection","Beige","Unisex","Arc-rated leather gloves; verify rating, size and inspection requirements before use."],
 ["Electrical safety helmet","Head protection","White / orange","Unisex","Helmet electrical class and accessories must match work requirements."],
 ["Fall-protection equipment","Fall protection","Black / high-visibility","Unisex","System components and inspection requirements must be confirmed."]]},
 {name:"Oil, Gas & Petrochemical",desc:"Flame, anti-static and chemical protection for process sites.",products:[
@@ -77,7 +77,7 @@ const industries=[
 ["Automotive overall","Workwear","Navy / grey","Men's, Women's, Unisex","One-piece workshop garment; confirm fabric and fit."],
 ["Dromex Nobuhle ladies STC safety boots","Foot protection","Black","Men's, Women's","Sole and upper suitability confirmed for workshop conditions."],
 ["Dromex DG-MIG-F6 Cut Level F impact gloves","Hand protection","Black / grey","Unisex","Select dexterity, abrasion and oil resistance for task."],
-["Dromex Focus anti-scratch safety spectacles","Eye protection","Clear / tinted","Unisex","Lens type and impact rating to be confirmed."]]},
+["Dromex Focus anti-scratch safety spectacles","Eye protection","Blue frame / Clear lens","Unisex","Anti-scratch and anti-fog safety eyewear; verify exact lens variant and impact specification."]]},
 {name:"Education & Public Facilities",desc:"School, campus and public-facility maintenance PPE.",products:[
 ["Maintenance overall","Workwear","Navy / royal blue","Men's, Women's, Unisex","General maintenance coverall with size and fit options."],
 ["Cleaning staff uniform","Uniform","Navy / grey / white","Men's, Women's, Unisex","Uniform range for institutional cleaning teams."],
@@ -89,7 +89,7 @@ const industries=[
 ["Two-piece workwear set","Workwear","Navy / charcoal / orange","Men's, Women's, Unisex","Separate shirt and trouser combination for daily operations."],
 ["Safety footwear","Foot protection","Black","Men's, Women's","Toe, midsole, sole and fit options vary by product."],
 ["Dromex 0722 nitrile-coated knitted-wrist gloves","Hand protection","Multiple","Unisex","Choose glove material and performance to suit task hazards."],
-["Dromex DV-326B-AF anti-fog safety goggles","Eye protection","Clear / tinted","Unisex","Impact and optical properties must be verified for exact model."]]}
+["Dromex DV-326B-AF anti-fog safety goggles","Eye protection","Clear / Grey","Unisex","Anti-fog protective goggles; verify impact rating and ventilation type for the task."]]}
 ];
 const state={basket:JSON.parse(localStorage.getItem("nls-basket")||"[]"),industry:""};
 const el=id=>document.getElementById(id);
