@@ -141,3 +141,15 @@
 .admin-record button{border:0;background:#f5eeee;color:#934747;padding:7px 9px;border-radius:4px;font-size:9px;cursor:pointer}
 .admin-security-note{margin:18px 0 0;padding:13px;background:#fff7e9;border-left:3px solid #d99a31;color:#725321;font-size:10px;line-height:1.7}
 @media(max-width:760px){.tender-link-grid{grid-template-columns:1fr}.tender-columns{grid-template-columns:1fr}.admin-heading{display:block}.local-only-label{display:inline-block;margin-top:8px}.admin-stats{gap:6px}.admin-stats div{padding:11px}.admin-stats b{font-size:20px}.compliance-row{grid-template-columns:1fr 115px}}
+
+/* Portal is intentionally placed after contact, at the foot of the site */
+.tender-portal-section{padding-top:72px;padding-bottom:72px}
+.terms-section{background:#fff;padding:68px 0 56px;border-top:1px solid #e2e7eb}
+.terms-section h2{font:800 clamp(28px,4vw,42px)/1.12 Manrope;color:#172b45;margin:12px 0}
+.terms-intro{max-width:760px;color:#657487;font-size:13px;line-height:1.8;margin:0 0 28px}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.terms-grid article{padding:19px 20px;background:#f6f8f9;border:1px solid #e7ecef;border-radius:9px}
+.terms-grid h3{font:800 13px Manrope;color:#1d3048;margin:0 0 8px}
+.terms-grid p{font-size:11px;line-height:1.75;color:#657487;margin:0}
+.terms-date{font-size:10px;color:#8a95a2;margin-top:22px}
+@media(max-width:700px){.terms-section{padding:48px 0 40px}.terms-grid{grid-template-columns:1fr}.tender-portal-section{padding-top:48px;padding-bottom:48px}}
