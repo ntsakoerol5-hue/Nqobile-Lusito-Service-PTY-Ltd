@@ -15,7 +15,7 @@ import android.widget.ProgressBar;
 public class MainActivity extends Activity {
     private WebView webView;
     private ProgressBar progress;
-    private static final String WEBSITE_URL = "https://YOUR-WEBSITE-DOMAIN.example/";
+    private static final String WEBSITE_URL = "https://ntsakoerol5-hue.github.io/Nqobile-Lusito-Service-PTY-Ltd/";
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
