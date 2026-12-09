@@ -90,3 +90,7 @@
 .product-controls select:focus,.product-controls input:focus{outline:2px solid #a9c83a;outline-offset:1px}
 .colour-availability-note{display:block;margin-top:9px;color:#788596;font-size:9px;line-height:1.5}
 @media(max-width:700px){.colour-choice{padding:5px 6px}.product-controls{grid-template-columns:1fr 1fr}}
+
+.colour-choice.request-only{border-style:dashed;background:#fafbfd;color:#738093}
+.colour-choice.listed{border-color:#cdd8aa;background:#fbfdf5}
+.colour-choice.request-only small:after{content:" *";color:#8994a3}
