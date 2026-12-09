@@ -98,37 +98,24 @@ const allProducts=industries.flatMap((ind,ii)=>ind.products.map((p,pi)=>({id:ii+
 function renderIndustries(){el("industry-grid").innerHTML=industries.map((i,n)=>'<article class="industry-card" data-industry="'+safe(i.name)+'"><span class="num">INDUSTRY '+String(n+1).padStart(2,"0")+' <span class="arrow">↗</span></span><h3>'+safe(i.name)+'</h3><p>'+safe(i.desc)+'</p></article>').join("");document.querySelectorAll(".industry-card").forEach(c=>c.addEventListener("click",()=>{state.industry=c.dataset.industry;el("industry-filter").value=state.industry;renderProducts();el("catalogue").scrollIntoView({behavior:"smooth"});}));}
 function setupSelects(){const opts=industries.map(i=>'<option>'+safe(i.name)+'</option>').join("");el("industry-filter").insertAdjacentHTML("beforeend",opts);el("corporate-industry").insertAdjacentHTML("beforeend",opts);}
 function productPhoto(p){
- const industryTags={
-  "Mining":"underground,mining,miner,safety",
-  "Construction & Civil Engineering":"construction,building,site,worker",
-  "Cleaning & Janitorial":"janitorial,cleaning,housekeeping,uniform",
-  "Welding & Metal Fabrication":"welding,fabrication,welder,leather",
-  "Manufacturing & Factory Work":"factory,manufacturing,industrial,worker",
-  "Healthcare & Laboratory":"healthcare,medical,nurse,laboratory",
-  "Food Production & Hospitality":"chef,kitchen,hospitality,foodservice",
-  "Agriculture & Forestry":"agriculture,farming,forestry,fieldwork",
-  "Security & Facilities Management":"security,guard,facility,uniform",
-  "Transport & Logistics":"warehouse,logistics,transport,delivery",
-  "Energy & Utilities":"electrician,utilities,electrical,industrial",
-  "Oil, Gas & Petrochemical":"petrochemical,oilgas,refinery,industrial",
-  "Automotive & Engineering":"automotive,mechanic,workshop,engineering",
-  "Education & Public Facilities":"school,maintenance,groundskeeping,facility",
-  "General Industry":"industrial,workwear,worker,safety"
+ const industryPhotos={
+  "Mining":"https://caracol.com.co/resizer/v2/RMIMBEOOWREGVBU227RU6HXPKM.png?auth=82f767c461a45a0b79487800b145532fba252dd92bb7f5866ad4ce65481adfb0",
+  "Construction & Civil Engineering":"https://www.hakcs.cz/uploads/editor/files/1112715%20220521_3M_0177_2_rgb-scaled.jpg",
+  "Cleaning & Janitorial":"https://storage.googleapis.com/a1aa/image/6219609f-9fde-467b-1eeb-d1fb772a3539.jpg",
+  "Welding & Metal Fabrication":"https://media.s-bol.com/gKMYn08pN5Br/XW6R78/550x572.jpg",
+  "Manufacturing & Factory Work":"https://ferreteriavca.cl/cdn/shop/files/banner_seguridad_industrial.png?v=1781283214&width=1254",
+  "Healthcare & Laboratory":"https://cdn11.bigcommerce.com/s-sb8f5ei7ew/images/stencil/original/y/medical%20grade%20ppe__08760.original.jpg",
+  "Food Production & Hospitality":"https://http2.mlstatic.com/D_NQ_NP_851469-MLB52484473340_112022-W.jpg",
+  "Agriculture & Forestry":"https://i.ebayimg.com/images/g/urgAAOSwCP9lI63f/s-l1600.jpg",
+  "Security & Facilities Management":"https://image.rakuten.co.jp/craft-works/cabinet/10960942/11070500/ms-b22-2024-1.jpg",
+  "Transport & Logistics":"https://cdn11.bigcommerce.com/s-eokud1lf5m/images/stencil/1280x1280/products/1093/10891/worker-wearing-orange-insulated-cold-weather-coveralls-handling-products-and-pallet-rack__23421.1783024556.webp?c=1",
+  "Energy & Utilities":"https://industrialsafety.com/media/catalog/product/cache/99dc5e1dc90eb9727970ba1a904a05a5/n/s/nsa-en12ktntnb01.png",
+  "Oil, Gas & Petrochemical":"https://sp-ao.shortpixel.ai/client/to_auto%2Cq_lossy%2Cret_img%2Cw_500%2Ch_500/https%3A/www.hazchemsafety.com/wp-content/uploads/2021/04/Petrochemical-Operator-PPE-Kit-500x500.jpg",
+  "Automotive & Engineering":"https://dudu.lt/cdn/shop/collections/ne-iliustracija-turi-b-ti-kaip-nuotraukos-itin-ultra-realisti-ka-lyg-profesionaliai-padaryta-pasmabdziu-fotografus-ir-atliekant-rrwalia-fotosesija-sios-kategorijos-r-b-iliusatravimui.png?v=1772097342",
+  "Education & Public Facilities":"https://www.thefinethreads.com/images/product/worker-uniforms4.jpg",
+  "General Industry":"https://vesotsupply.com/cdn/shop/files/ppe-safety.png?v=1777343551&width=832"
  };
- const itemTags=/helmet|hard hat|cap-lamp/i.test(p.name)?"safety,helmet,hardhat":
-  /boot|shoe|gumboot|footwear/i.test(p.name)?"safety,boots,workboots":
-  /glove/i.test(p.name)?"protective,gloves,workgloves":
-  /harness|fall-protection/i.test(p.name)?"fallprotection,harness,safety":
-  /goggle|eyewear|face shield/i.test(p.name)?"safety,eyewear,faceshield":
-  /overall|coverall|conti suit|trouser|jacket|tunic|scrub|uniform|coat|apron|suit/i.test(p.name)?"workwear,uniform,protectiveclothing":
-  /earmuff|hearing/i.test(p.name)?"hearingprotection,earmuffs,safety":
-  /gas detection/i.test(p.name)?"gasdetector,industrialsafety,equipment":"industrialsafety,protectiveequipment";
- const colour=(p.colours||"").split(" / ")[0].toLowerCase().replace(/[^a-z]+/g,",");
- const productTags=p.name.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!["with","and","for","the","two","piece"].includes(w)).join(",");
- const terms=[industryTags[p.industry]||"industrial,safety,workwear",productTags,itemTags,colour].filter(Boolean).join(",");
- const parts=p.id.split("-").map(Number);
- const lock=1000+(parts[0]||0)*100+(parts[1]||0)+1;
- return "https://loremflickr.com/900/720/"+encodeURIComponent(terms).replace(/%2C/g,",")+"?lock="+lock;
+ return industryPhotos[p.industry]||industryPhotos["General Industry"];
 }
 function renderProducts(){const q=el("product-search").value.toLowerCase().trim(),ind=el("industry-filter").value,fit=el("fit-filter").value;let list=allProducts.filter(p=>(!ind||p.industry===ind)&&(!fit||p.fits.includes(fit)||p.fits.includes("Unisex"))&&(!q||(p.name+" "+p.industry+" "+p.description+" "+p.category).toLowerCase().includes(q)));el("catalogue-label").textContent=(ind||"All industry products")+" • "+list.length+" catalogue items";el("product-grid").innerHTML=list.map(p=>'<article class="product-card"><div class="product-photo"><img src="'+productPhoto(p)+'" alt="Representative workplace photograph for '+safe(p.industry)+'" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;flex&quot;"><span class="industry-tag">'+safe(p.industry)+'</span><div class="photo-pending" style="display:none"><b>IMAGE UNAVAILABLE</b><span>Contact us for product photos</span></div><span class="photo-caption">Reference product image • confirm exact model</span></div><div class="product-info"><div class="product-meta">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="product-spec"><span>'+safe(p.colours)+'</span><span>'+safe(p.fits)+'</span></div><div class="product-controls"><select id="fit-'+p.id+'" aria-label="Fit"><option value="">Fit / gender</option>'+p.fits.split(", ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><select id="colour-'+p.id+'" aria-label="Colour"><option value="">Preferred colour</option>'+p.colours.split(" / ").map(x=>'<option>'+safe(x)+'</option>').join("")+'</select><input id="size-'+p.id+'" placeholder="Size / breakdown" aria-label="Size or size breakdown"><input id="qty-'+p.id+'" type="number" min="1" max="10000" value="1" aria-label="Quantity"><button data-add="'+p.id+'">＋ Add to quotation</button></div></div></article>').join("")||'<div class="no-results">No matching products. Try another search or industry.</div>';document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToBasket(b.dataset.add)));}
 function persist(){localStorage.setItem("nls-basket",JSON.stringify(state.basket));}
