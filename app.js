@@ -195,7 +195,7 @@ const productImages={
 };
 function productHasSupplierPhoto(p){return Boolean(productImages[p.id]);}
 function productPhoto(p){return productImages[p.id]||"";}
-function productPhotoSource(p){return productPhoto(p).split("/")[2].replace(/^www\\./,"");}
+function productPhotoSource(p){return productPhoto(p).split("/")[2];}
 function productHasSupplierPhoto(p){return Boolean(productImages[p.id]);}
 function colourHex(name){
  const key=name.toLowerCase().trim();
