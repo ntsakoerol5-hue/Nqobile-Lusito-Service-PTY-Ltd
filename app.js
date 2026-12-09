@@ -98,7 +98,7 @@ const allProducts=industries.flatMap((ind,ii)=>ind.products.map((p,pi)=>({id:ii+
 const industryPhotos={
  "Mining":"https://apps.digitaldistrict.co.za/EH/product-images/EH070M.jpg?tr=w-480",
  "Construction & Civil Engineering":"https://apps.digitaldistrict.co.za/EH/product-images/EH0420.jpg?tr=w-480",
- "Cleaning & Janitorial":"https://apps.digitaldistrict.co.za/EH/product-images/EH05B1%20Royal%20Blue.jpg?tr=w-480",
+ "Cleaning & Janitorial":"https://apps.digitaldistrict.co.za/EH/product-images/EH0613%20Navy%20Blue.jpg?tr=w-480",
  "Welding & Metal Fabrication":"https://apps.digitaldistrict.co.za/EH/product-images/EH203P.jpg?tr=w-480",
  "Manufacturing & Factory Work":"https://apps.digitaldistrict.co.za/EH/product-images/EH200O.jpg?tr=w-480",
  "Healthcare & Laboratory":"https://apps.digitaldistrict.co.za/neomedic-tst/scripts/uploads/Surgeon%20Cap%20.png",
@@ -107,7 +107,7 @@ const industryPhotos={
  "Security & Facilities Management":"https://apps.digitaldistrict.co.za/EH/product-images/EH04DC%20Navy%20Blue.jpg?tr=w-480",
  "Transport & Logistics":"https://apps.digitaldistrict.co.za/EH/product-images/EH0407%20Navy.jpg?tr=w-480",
  "Energy & Utilities":"https://apps.digitaldistrict.co.za/EH/product-images/EH3143.jpg?tr=w-480",
- "Oil, Gas & Petrochemical":"https://apps.digitaldistrict.co.za/EH/product-images/EH200O.jpg?tr=w-480",
+ "Oil, Gas & Petrochemical":"https://apps.digitaldistrict.co.za/EH/product-images/EH1001.jpg?tr=w-480",
  "Automotive & Engineering":"https://apps.digitaldistrict.co.za/EH/product-images/EH200K.jpg?tr=w-480",
  "Education & Public Facilities":"https://apps.digitaldistrict.co.za/EH/product-images/EH3603.jpg?tr=w-480",
  "General Industry":"https://apps.digitaldistrict.co.za/EH/product-images/EH020G.jpg?tr=w-480"
@@ -140,7 +140,7 @@ const productImages={
  "6-2":"https://apps.digitaldistrict.co.za/EH/product-images/EH3416%20Navy%20Blue.jpg?tr=w-480",
  "6-4":"https://apps.digitaldistrict.co.za/EH/product-images/EH3905.jpg?tr=w-480",
  "7-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH1517.jpg?tr=w-480",
- "7-1":"https://apps.digitaldistrict.co.za/EH/product-images/EH1001.jpg?tr=w-480",
+
  "7-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH3920.jpg?tr=w-480",
  "8-0":"https://apps.digitaldistrict.co.za/EH/product-images/EH191K.jpg?tr=w-480",
  "8-3":"https://apps.digitaldistrict.co.za/EH/product-images/EH0608.jpg?tr=w-480",
