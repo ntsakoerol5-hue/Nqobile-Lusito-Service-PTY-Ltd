@@ -322,6 +322,7 @@ el("year").textContent=new Date().getFullYear();renderIndustries();setupSelects(
  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(workspace));}catch(e){alert("This browser could not save the workspace. Export your data or free browser storage.");}};
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const checklist=document.getElementById("compliance-checklist");
+  if(!checklist)return;
  if(!checklist)return;
  checklist.innerHTML=checklistItems.map((name,i)=>'<label class="compliance-row"><span>'+esc(name)+'</span><select data-doc="'+i+'" aria-label="Status for '+esc(name)+'">'+statuses.map(s=>'<option>'+s+'</option>').join("")+'</select></label>').join("");
  checklist.querySelectorAll("[data-doc]").forEach(s=>{s.value=workspace.docs[s.dataset.doc]||"Not started";s.addEventListener("change",()=>{workspace.docs[s.dataset.doc]=s.value;save();renderStats();});});
