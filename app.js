@@ -222,7 +222,8 @@ function colourHex(name){
 const standardColourOptions=["Black","White","Navy Blue","Royal Blue","Blue","Red","Orange","Yellow","Lime Green","Green","Olive Green","Khaki","Brown","Grey","Charcoal","Teal","Pink","Purple"];
 function renderColourSwatches(p){
  const own=p.colours.split(" / ").map(c=>c.trim());
- return own.map(c=>'<button type="button" class="colour-choice" data-colour-choice="'+safe(p.id)+'" data-colour="'+safe(c)+'" title="Choose '+safe(c)+'" aria-label="Choose '+safe(c)+'"><i style="background:'+colourHex(c)+'"></i><small>'+safe(c)+'</small></button>').join("");
+ const choices=[...new Set([...own,...standardColourOptions])];
+ return choices.map(c=>'<button type="button" class="colour-choice '+(own.includes(c)?"listed":"request-only")+'" data-colour-choice="'+safe(p.id)+'" data-colour="'+safe(c)+'" title="'+(own.includes(c)?"Listed colour: ":"Request supplier availability: ")+safe(c)+'" aria-label="Choose '+safe(c)+'"><i style="background:'+colourHex(c)+'"></i><small>'+safe(c)+'</small></button>').join("");
 }
 function colourOptions(p){
  const own=p.colours.split(" / ").map(c=>c.trim());
