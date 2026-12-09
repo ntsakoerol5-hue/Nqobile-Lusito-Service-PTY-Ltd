@@ -94,3 +94,9 @@
 .colour-choice.request-only{border-style:dashed;background:#fafbfd;color:#738093}
 .colour-choice.listed{border-color:#cdd8aa;background:#fbfdf5}
 .colour-choice.request-only small:after{content:" *";color:#8994a3}
+
+.offline-status{position:relative;z-index:35;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 16px;background:#edf5d9;color:#34451a;text-align:center;font-size:11px;font-weight:700;line-height:1.45}
+.offline-dot{width:8px;height:8px;border-radius:50%;background:#5f8d1e;flex:0 0 8px}
+.offline-status.is-offline{background:#fff0d8;color:#70440a}
+.offline-status.is-offline .offline-dot{background:#d28a22}
+@media(max-width:600px){.offline-status{font-size:10px;padding:8px 12px}}
