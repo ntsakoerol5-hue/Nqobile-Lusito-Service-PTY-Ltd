@@ -272,7 +272,6 @@ const productColourImages={
  "3-2":{"silver":"https://apps.digitaldistrict.co.za/EH/product-images/EH2039.jpg?tr=w-480","orange":"https://apps.digitaldistrict.co.za/EH/product-images/EH2039.jpg?tr=w-480"},
  "3-4":{"red & black":"https://apps.digitaldistrict.co.za/EH/product-images/EH1210.jpg?tr=w-480"},
  "4-1":{"royal blue":"https://apps.digitaldistrict.co.za/EH/product-images/EH06S3.jpg?tr=w-480"},
- "1-0":{"navy blue":"https://sancosafety.co.za/wp-content/uploads/2020/03/RubberizedRainsuitNavySizeS4XL.jpg","yellow":"https://sancosafety.co.za/wp-content/uploads/2020/03/RubberizedRainsuitYellowSizeS4XL.jpg"},
  "8-2":{"lime":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","lime green":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","orange":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestOrange.jpg"},
  "13-4":{"lime":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","lime green":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","orange":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestOrange.jpg"}
 };
