@@ -7,7 +7,7 @@ const industries=[
 ["Mining cap-lamp helmet","Head protection","White / approved site colours","Unisex","Helmet and lamp-mount compatibility must be confirmed for the exact model."],
 ["Laceless Chelsea-style steel-toe safety boots","Foot protection","Black","Men's, Women's, Unisex","Slip-on elastic-sided safety boot option; confirm toe protection, sole rating, fit and site specification before supply."]]},
 {name:"Construction & Civil Engineering",desc:"High-visibility construction workwear and site protection.",products:[
-["Dromex PRSRUB reflective two-piece rainsuit","Weather protection","Lime / Orange / Navy Blue","Men's, Women's, Unisex","Water-resistant two-piece rainsuit with reflective tape; confirm selected colour, size and weather rating."],
+["Rubberised two-piece rainsuit","Weather protection","Navy Blue / Yellow","Men's, Women's, Unisex","Rubberised hooded jacket and trouser set; confirm waterproof rating, sizes, reflective details and exact supplier model before supply."],
 ["Dromex Maximus poly-cotton conti suit","Workwear","Red / Navy Blue / Royal Blue / Emerald Green","Men's, Women's, Unisex","80/20 poly-cotton two-piece suit with utility pockets; confirm available colour and size."],
 ["Construction hard hat","Head protection","White / yellow / blue","Unisex","Helmet type, harness and accessories subject to site requirements."],
 ["Dromex 55M-Y seamless Cut5 gloves","Hand protection","Yellow","Unisex","Seamless cut-resistant gloves; confirm the required cut level against the task risk assessment."],
@@ -263,6 +263,7 @@ function colourOptions(p){
  return options.map(c=>'<option value="'+safe(c)+'">'+safe(c)+(own.includes(c)?" — listed for this product":" — request availability")+'</option>').join("")+'<option value="Other / specify">Other / specify</option>';
 }
 const productColourImages={
+ "1-0":{"navy blue":"https://sancosafety.co.za/wp-content/uploads/2020/03/RubberizedRainsuitNavySizeS4XL.jpg","yellow":"https://sancosafety.co.za/wp-content/uploads/2020/03/RubberizedRainsuitYellowSizeS4XL.jpg"},
  "8-2":{"lime":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","lime green":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","orange":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestOrange.jpg"},
  "13-4":{"lime":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","lime green":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestLime.jpg","orange":"https://sancosafety.co.za/wp-content/uploads/2020/03/ReflectiveVestOrange.jpg"}
 };
